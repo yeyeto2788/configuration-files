@@ -8,6 +8,9 @@ Writes:
   <profile>.macroDeckProfile  the host's own export (folders, widgets, used icons; no secrets)
   content.json                the same export's JSON, indented, for readable diffs
   bound_variables.json        integration variables bound from catalogs (not part of the export)
+  user_variables.json         variables created by hand or by flows (e.g. media_playing)
+  automations.json            automations (not part of the export)
+  focus_rules.json            folders opened on focus of an application (not part of the export)
 """
 import argparse
 import io
@@ -59,6 +62,28 @@ def main():
         json.dump(bound, f, indent=1)
         f.write("\n")
     print("bound variables", len(bound))
+
+    user = sorted(({"name": x["name"], "type": x["type"], "scope": x["scope"]}
+                   for x in (v.get("variables", v) if isinstance(v, dict) else v)
+                   if x.get("classification") == "user"), key=lambda x: x["name"])
+    dump("user_variables.json", user)
+
+    autos = [{"name": a["name"], "description": a.get("description"), "enabled": a.get("enabled"),
+              "flows": json.loads(a["flows"])}
+             for a in call(base, "GET", "/api/automations", token)["automations"]]
+    dump("automations.json", sorted(autos, key=lambda a: a["name"]))
+
+    rules = [{k: r.get(k) for k in ("folderName", "folderId", "applicationIdentity", "identityKind",
+                                    "deviceName", "deviceId", "returnOnFocusLoss", "enabled")}
+             for r in call(base, "GET", "/api/folders/focus-rules", token)["rules"]]
+    dump("focus_rules.json", sorted(rules, key=lambda r: (r["folderName"], r["applicationIdentity"])))
+    print("user variables", len(user), "automations", len(autos), "focus rules", len(rules))
+
+
+def dump(name, data):
+    with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write("\n")
 
 
 if __name__ == "__main__":

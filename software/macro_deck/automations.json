@@ -1,0 +1,257 @@
+[
+ {
+  "name": "Media playing",
+  "description": "Sets media_playing (true/false) every 3 s from the OS media sessions; lights the Media buttons.",
+  "enabled": true,
+  "flows": [
+   {
+    "triggerId": "bee5bb1f-cee6-4ed4-85a3-204212e10ade",
+    "triggerType": "onEvent",
+    "triggerLabel": "Event",
+    "event": {
+     "providerId": "time",
+     "eventId": "interval",
+     "eventName": "Every X",
+     "parameters": [
+      {
+       "name": "every",
+       "type": "Number",
+       "label": "every",
+       "value": 3
+      },
+      {
+       "name": "unit",
+       "type": "Choice",
+       "label": "unit",
+       "value": "seconds"
+      }
+     ]
+    },
+    "children": [
+     {
+      "id": "04654e60-ad30-408b-8d6f-a334a01d6f8f",
+      "type": "condition",
+      "blockType": "ifElse",
+      "label": "If / Else",
+      "color": "#f59e0b",
+      "branches": [
+       {
+        "id": "e22c5f78-f30e-42a9-b289-d5ba1f26c6d5",
+        "kind": "if",
+        "condition": {
+         "kind": "compare",
+         "id": "df05443c-1602-4e7e-8548-f57462513708",
+         "left": {
+          "$var": "system_os"
+         },
+         "operator": "contains",
+         "right": "Windows"
+        },
+        "children": [
+         {
+          "id": "263882a1-7fd2-41c5-9130-b934ac1ea28b",
+          "type": "action",
+          "blockType": "app.macro-deck.system.run-command",
+          "label": "Run Command",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.system",
+          "actionId": "run-command",
+          "parameters": [
+           {
+            "name": "shell",
+            "type": "Choice",
+            "label": "shell",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "default"
+           },
+           {
+            "name": "command",
+            "type": "String",
+            "label": "command",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "powershell.exe -NoProfile -NonInteractive -EncodedCommand QQBkAGQALQBUAHkAcABlACAALQBBAHMAcwBlAG0AYgBsAHkATgBhAG0AZQAgAFMAeQBzAHQAZQBtAC4AUgB1AG4AdABpAG0AZQAuAFcAaQBuAGQAbwB3AHMAUgB1AG4AdABpAG0AZQAKACQAbQAgAD0AIABbAFcAaQBuAGQAbwB3AHMALgBNAGUAZABpAGEALgBDAG8AbgB0AHIAbwBsAC4ARwBsAG8AYgBhAGwAUwB5AHMAdABlAG0ATQBlAGQAaQBhAFQAcgBhAG4AcwBwAG8AcgB0AEMAbwBuAHQAcgBvAGwAcwBTAGUAcwBzAGkAbwBuAE0AYQBuAGEAZwBlAHIALAAgAFcAaQBuAGQAbwB3AHMALgBNAGUAZABpAGEALgBDAG8AbgB0AHIAbwBsACwAIABDAG8AbgB0AGUAbgB0AFQAeQBwAGUAIAA9ACAAVwBpAG4AZABvAHcAcwBSAHUAbgB0AGkAbQBlAF0ACgAkAGEAcwAgAD0AIABbAFMAeQBzAHQAZQBtAC4AVwBpAG4AZABvAHcAcwBSAHUAbgB0AGkAbQBlAFMAeQBzAHQAZQBtAEUAeAB0AGUAbgBzAGkAbwBuAHMAXQAuAEcAZQB0AE0AZQB0AGgAbwBkAHMAKAApACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAgACQAXwAuAE4AYQBtAGUAIAAtAGUAcQAgACcAQQBzAFQAYQBzAGsAJwAgAC0AYQBuAGQAIAAkAF8ALgBHAGUAdABQAGEAcgBhAG0AZQB0AGUAcgBzACgAKQAuAEMAbwB1AG4AdAAgAC0AZQBxACAAMQAgAC0AYQBuAGQAIAAkAF8ALgBHAGUAdABQAGEAcgBhAG0AZQB0AGUAcgBzACgAKQBbADAAXQAuAFAAYQByAGEAbQBlAHQAZQByAFQAeQBwAGUALgBOAGEAbQBlACAALQBlAHEAIAAnAEkAQQBzAHkAbgBjAE8AcABlAHIAYQB0AGkAbwBuAGAAMQAnACAAfQAgAHwAIABTAGUAbABlAGMAdAAtAE8AYgBqAGUAYwB0ACAALQBGAGkAcgBzAHQAIAAxAAoAJAB0ACAAPQAgACQAYQBzAC4ATQBhAGsAZQBHAGUAbgBlAHIAaQBjAE0AZQB0AGgAbwBkACgAJABtACkALgBJAG4AdgBvAGsAZQAoACQAbgB1AGwAbAAsACAAQAAoACQAbQA6ADoAUgBlAHEAdQBlAHMAdABBAHMAeQBuAGMAKAApACkAKQA7ACAAJAB0AC4AVwBhAGkAdAAoACkACgAkAG8AbgAgAD0AIABAACgAJAB0AC4AUgBlAHMAdQBsAHQALgBHAGUAdABTAGUAcwBzAGkAbwBuAHMAKAApACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAgACQAXwAuAEcAZQB0AFAAbABhAHkAYgBhAGMAawBJAG4AZgBvACgAKQAuAFAAbABhAHkAYgBhAGMAawBTAHQAYQB0AHUAcwAgAC0AZQBxACAAJwBQAGwAYQB5AGkAbgBnACcAIAB9ACkALgBDAG8AdQBuAHQAIAAtAGcAdAAgADAACgBbAEMAbwBuAHMAbwBsAGUAXQA6ADoATwB1AHQALgBXAHIAaQB0AGUAKAAkACgAaQBmACAAKAAkAG8AbgApACAAewAgACcAdAByAHUAZQAnACAAfQAgAGUAbABzAGUAIAB7ACAAJwBmAGEAbABzAGUAJwAgAH0AKQApAA=="
+           },
+           {
+            "name": "workingDirectory",
+            "type": "Folder",
+            "label": "workingDirectory",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "showWindow",
+            "type": "Boolean",
+            "label": "showWindow",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": false
+           },
+           {
+            "name": "outputVariable",
+            "type": "Autocomplete",
+            "label": "outputVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "media_playing"
+           },
+           {
+            "name": "timeout",
+            "type": "Number",
+            "label": "timeout",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": 10
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "1cc372e8-9cf9-43b1-b63c-8722f33dfa3c",
+        "kind": "elseif",
+        "condition": {
+         "kind": "compare",
+         "id": "04453c57-fde3-4d60-9b20-d56d992f7ff6",
+         "left": {
+          "$var": "system_os"
+         },
+         "operator": "contains",
+         "right": "mac"
+        },
+        "children": [
+         {
+          "id": "8d85ae37-4323-4535-9d57-dab374ab3d16",
+          "type": "action",
+          "blockType": "app.macro-deck.system.run-command",
+          "label": "Run Command",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.system",
+          "actionId": "run-command",
+          "parameters": [
+           {
+            "name": "shell",
+            "type": "Choice",
+            "label": "shell",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "bash"
+           },
+           {
+            "name": "command",
+            "type": "String",
+            "label": "command",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "pmset -g assertions 2>/dev/null | grep -qi 'coreaudiod' && printf true || printf false"
+           },
+           {
+            "name": "workingDirectory",
+            "type": "Folder",
+            "label": "workingDirectory",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "showWindow",
+            "type": "Boolean",
+            "label": "showWindow",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": false
+           },
+           {
+            "name": "outputVariable",
+            "type": "Autocomplete",
+            "label": "outputVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "media_playing"
+           },
+           {
+            "name": "timeout",
+            "type": "Number",
+            "label": "timeout",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": 10
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "71b62f47-f56d-4b65-901d-eb0c05edf94b",
+        "kind": "else",
+        "children": [
+         {
+          "id": "10814ef1-290d-4f00-93d8-73af9d4f7306",
+          "type": "action",
+          "blockType": "app.macro-deck.system.run-command",
+          "label": "Run Command",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.system",
+          "actionId": "run-command",
+          "parameters": [
+           {
+            "name": "shell",
+            "type": "Choice",
+            "label": "shell",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "bash"
+           },
+           {
+            "name": "command",
+            "type": "String",
+            "label": "command",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "( playerctl -a status 2>/dev/null | grep -q Playing || pactl list sink-inputs 2>/dev/null | grep -q 'Corked: no' ) && printf true || printf false"
+           },
+           {
+            "name": "workingDirectory",
+            "type": "Folder",
+            "label": "workingDirectory",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "showWindow",
+            "type": "Boolean",
+            "label": "showWindow",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": false
+           },
+           {
+            "name": "outputVariable",
+            "type": "Autocomplete",
+            "label": "outputVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "media_playing"
+           },
+           {
+            "name": "timeout",
+            "type": "Number",
+            "label": "timeout",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": 10
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

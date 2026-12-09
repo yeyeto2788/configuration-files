@@ -1,0 +1,7 @@
+[
+ {
+  "name": "media_playing",
+  "type": "text",
+  "scope": "global"
+ }
+]

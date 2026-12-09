@@ -17,7 +17,10 @@ VS Code, FreeCAD, Utilities, Automations).
 | `Home.macroDeckProfile` | The host's own profile export: folders, widgets, flows and the icons they use. Exported without secrets. |
 | `content.json` | The JSON inside that export, indented, to review changes in diffs. Not needed to restore. |
 | `bound_variables.json` | Integration variables bound from a catalog (Home Assistant entities and attributes). The profile export does not contain them. |
-| `backup.py` | Re-creates the three files above from a running host. |
+| `user_variables.json` | Variables created by hand or written by flows (`media_playing`). |
+| `automations.json` | Automations, with their flows ("Media playing"). Not in the profile export. |
+| `focus_rules.json` | Folders the host opens on the TomTom while an application is in front. Not in the profile export. |
+| `backup.py` | Re-creates the files above from a running host. |
 
 ## Backup
 
@@ -79,6 +82,13 @@ variables then have to be copied by hand from the Variables page.
    `POST /api/variables/catalog/bind` with `{integrationId, resourceId, name, type}` for each
    entry. Graphs and buttons refer to them by `name`.
 4. Import `Home.macroDeckProfile` in Profiles > Import (or `POST /api/profiles/import`).
+5. Create the variables in `user_variables.json` (`POST /api/variables` with
+   `{name, type, scope, value}`); the Media buttons read `media_playing`.
+6. Recreate `automations.json` (`POST /api/automations` with `{name, description, flows}`,
+   `flows` as a JSON string).
+7. Recreate `focus_rules.json`: for each entry `PUT /api/folders/{folderId}/focus-rules` with
+   `{enabled, applicationIdentity, identityKind, deviceId, returnOnFocusLoss}`. Folder and device
+   ids change on a new install: look them up by `folderName` / `deviceName`.
 
 ## Notes
 
@@ -88,7 +98,26 @@ variables then have to be copied by hand from the Variables page.
   does not work: Windows shows it on the secure desktop, out of reach of other programs. Create the task once from an elevated
   PowerShell:
   `schtasks /Create /TN "MacroDeck\RestartDeskflow" /TR "powershell -NoProfile -WindowStyle Hidden -Command Restart-Service -Name Deskflow -Force" /SC ONCE /SD 01/01/2030 /ST 00:00 /RL HIGHEST /F`
-- Most flows branch on `system_os` (Windows / macOS / Linux) for commands and Ctrl/Cmd.
+- Most flows branch on `system_os` (Windows / macOS / Linux) for commands and Ctrl/Cmd. The
+  shortcuts left unbranched are the same on all three (Ctrl+Tab in Firefox; Ctrl+Shift+G and
+  Ctrl+` in VS Code, which macOS also binds to Control).
+- App folders open by themselves: focus rules send the TomTom to the FreeCAD, VS Code or
+  Firefox folder while that application is in front, and back to the previous folder when it
+  loses focus. Each application has one rule per OS, because the host identifies applications by
+  executable path on Windows and Linux and by bundle id on macOS. The Linux paths
+  (`/usr/bin/freecad`, `/usr/share/code/code`, `/usr/lib/firefox/firefox`) are the usual package
+  locations: check `GET /api/system/running-applications` on that machine. On Linux, focus
+  tracking is limited under Wayland.
+- App buttons without a folder (LocalSend) only light up while their application is in front
+  (state mapping on `system_focused_app`, with the names each OS reports).
+- The "Media playing" automation polls every 3 s whether something is playing and writes
+  `true`/`false` to `media_playing`; the Home Media button and the Play/Pause button turn
+  green with it. Windows asks the system media sessions (Firefox/YouTube, Spotify, the
+  Media Player app...; VLC does not publish one) through Windows PowerShell 5.1, because
+  Macro Deck's PowerShell 7 cannot load that API. macOS checks for `coreaudiod` power
+  assertions; Linux asks `playerctl` (MPRIS) or falls back to running PulseAudio/PipeWire
+  streams. A focus rule wins over it: Firefox playing YouTube in front shows the Firefox
+  folder, with the Media button lit on Home.
 - Widgets carry an `i18n` map (English/Spanish labels) read by the TomTom panel app; the
   web client ignores it.
 - The export's bytes change on every run even without deck changes; compare `content.json`.
