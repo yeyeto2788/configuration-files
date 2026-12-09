@@ -1153,6 +1153,54 @@
    "originalFormat": "PNG",
    "sourceContentHash": "sha256:0e61696c3320af9d24646eeb5bee39814a833e1921e2eebc989947d04a4ab7a2",
    "width": 128
+  },
+  {
+   "availableSizes": [],
+   "checksum": null,
+   "fileContentHashes": {
+    "master": "sha256:066e7558444e71f5e773a95f9db57b0a7f4373057daf70fe5f2ac8044cff90d9"
+   },
+   "frameCount": null,
+   "height": 128,
+   "id": "01a25ab0-0dbb-7b20-ac78-6452c96852da",
+   "isAnimated": false,
+   "name": "power",
+   "originalFileName": "power.png",
+   "originalFormat": "PNG",
+   "sourceContentHash": "sha256:5ab07c8216114deff299b6196c9cf736cb563351d19cdd0a141ffa478263f7d2",
+   "width": 128
+  },
+  {
+   "availableSizes": [],
+   "checksum": null,
+   "fileContentHashes": {
+    "master": "sha256:debdfb1aa40060fd4f76414ee122ddd21043c4b43ca378dd71940d0e53fa63d9"
+   },
+   "frameCount": null,
+   "height": 128,
+   "id": "01a25ab0-1847-7ae7-b272-c2504aa0f586",
+   "isAnimated": false,
+   "name": "rotate-ccw",
+   "originalFileName": "rotate-ccw.png",
+   "originalFormat": "PNG",
+   "sourceContentHash": "sha256:d7c5300f574e0fb5405450259d80138ca7125b2f51db0c02cc79b99302e112ab",
+   "width": 128
+  },
+  {
+   "availableSizes": [],
+   "checksum": null,
+   "fileContentHashes": {
+    "master": "sha256:10f7991c06d75f543eb907b80e388873937e0ff3021c7cb67317dde33969aa04"
+   },
+   "frameCount": null,
+   "height": 128,
+   "id": "01a25ab0-3a0a-74dc-92e1-e0057365910d",
+   "isAnimated": false,
+   "name": "square-x",
+   "originalFileName": "square-x.png",
+   "originalFormat": "PNG",
+   "sourceContentHash": "sha256:d1d22a2e3d8fb3799d787c7305b4cb84f2678615afe52f1d104c945588d16755",
+   "width": 128
   }
  ],
  "kind": "Profile",
@@ -2149,6 +2197,46 @@
       "positionY": 0,
       "type": "ActionButton",
       "width": 1
+     },
+     {
+      "data": "{\"label\": \"Shut down\", \"icon\": {\"type\": \"icon-pack\", \"reference\": \"01a25ab0-0dbb-7b20-ac78-6452c96852da\"}, \"backgroundColor\": \"#9b2c2c\", \"flows\": \"[{\\\"triggerId\\\": \\\"onShortPress\\\", \\\"triggerType\\\": \\\"onShortPress\\\", \\\"triggerLabel\\\": \\\"Short Press\\\", \\\"children\\\": [{\\\"id\\\": \\\"fa3a764a-df23-47b8-b258-ea14f709139c\\\", \\\"type\\\": \\\"action\\\", \\\"blockType\\\": \\\"app.macro-deck.system.ask-question\\\", \\\"label\\\": \\\"Ask Question\\\", \\\"color\\\": \\\"#3b82f6\\\", \\\"integrationId\\\": \\\"app.macro-deck.system\\\", \\\"actionId\\\": \\\"ask-question\\\", \\\"parameters\\\": [{\\\"name\\\": \\\"kind\\\", \\\"type\\\": \\\"Choice\\\", \\\"label\\\": \\\"kind\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"confirm\\\"}, {\\\"name\\\": \\\"title\\\", \\\"type\\\": \\\"String\\\", \\\"label\\\": \\\"title\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"Shut down the PC?\\\"}, {\\\"name\\\": \\\"message\\\", \\\"type\\\": \\\"String\\\", \\\"label\\\": \\\"message\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"Open programs will be closed.\\\"}, {\\\"name\\\": \\\"target\\\", \\\"type\\\": \\\"Choice\\\", \\\"label\\\": \\\"target\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"origin\\\"}, {\\\"name\\\": \\\"timeout\\\", \\\"type\\\": \\\"Duration\\\", \\\"label\\\": \\\"timeout\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": 30000}, {\\\"name\\\": \\\"answerVariable\\\", \\\"type\\\": \\\"Autocomplete\\\", \\\"label\\\": \\\"answerVariable\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"confirm_answer\\\"}, {\\\"name\\\": \\\"outcomeVariable\\\", \\\"type\\\": \\\"Autocomplete\\\", \\\"label\\\": \\\"outcomeVariable\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"confirm_outcome\\\"}]}, {\\\"id\\\": \\\"395af4a6-23f6-484f-a108-6b2d4cfcb388\\\", \\\"type\\\": \\\"condition\\\", \\\"blockType\\\": \\\"ifElse\\\", \\\"label\\\": \\\"If / Else\\\", \\\"color\\\": \\\"#f59e0b\\\", \\\"branches\\\": [{\\\"id\\\": \\\"48f2a04b-3efa-4b19-96fe-b42ba89ec935\\\", \\\"kind\\\": \\\"if\\\", \\\"condition\\\": {\\\"kind\\\": \\\"compare\\\", \\\"id\\\": \\\"79239018-698f-436a-871a-1407aef5898c\\\", \\\"left\\\": {\\\"$var\\\": \\\"confirm_outcome\\\"}, \\\"operator\\\": \\\"==\\\", \\\"right\\\": \\\"answered\\\"}, \\\"children\\\": [{\\\"id\\\": \\\"16b13adf-6f46-467a-b14d-beeec7ee3db9\\\", \\\"type\\\": \\\"condition\\\", \\\"blockType\\\": \\\"ifElse\\\", \\\"label\\\": \\\"If / Else\\\", \\\"color\\\": \\\"#f59e0b\\\", \\\"branches\\\": [{\\\"id\\\": \\\"d8941130-7458-4087-83d6-2aa6b8bef3c3\\\", \\\"kind\\\": \\\"if\\\", \\\"condition\\\": {\\\"kind\\\": \\\"compare\\\", \\\"id\\\": \\\"52cbe5d0-847f-4074-94ea-198f282c00d8\\\", \\\"left\\\": {\\\"$var\\\": \\\"confirm_answer\\\"}, \\\"operator\\\": \\\"==\\\", \\\"right\\\": \\\"true\\\"}, \\\"children\\\": [{\\\"id\\\": \\\"9e26797c-5aa7-410b-8239-602012f3accc\\\", \\\"type\\\": \\\"action\\\", \\\"blockType\\\": \\\"app.macro-deck.system.shut-down\\\", \\\"label\\\": \\\"shut-down\\\", \\\"color\\\": \\\"#3b82f6\\\", \\\"integrationId\\\": \\\"app.macro-deck.system\\\", \\\"actionId\\\": \\\"shut-down\\\", \\\"parameters\\\": [{\\\"name\\\": \\\"force\\\", \\\"type\\\": \\\"Boolean\\\", \\\"label\\\": \\\"force\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": false}]}]}]}]}]}]}]\", \"i18n\": {\"Shut down\": {\"en\": \"Shut down\", \"es\": \"Apagar\"}}}",
+      "height": 1,
+      "id": "a95d801a-58a5-4bc0-b74c-18ef1265516d",
+      "isPinned": false,
+      "positionX": 3,
+      "positionY": 2,
+      "type": "ActionButton",
+      "width": 1
+     },
+     {
+      "data": "{\"label\": \"Restart\", \"icon\": {\"type\": \"icon-pack\", \"reference\": \"01a25ab0-1847-7ae7-b272-c2504aa0f586\"}, \"backgroundColor\": \"#c05621\", \"flows\": \"[{\\\"triggerId\\\": \\\"onShortPress\\\", \\\"triggerType\\\": \\\"onShortPress\\\", \\\"triggerLabel\\\": \\\"Short Press\\\", \\\"children\\\": [{\\\"id\\\": \\\"2343c39b-5e66-4d78-a6e5-413a133f9f7e\\\", \\\"type\\\": \\\"action\\\", \\\"blockType\\\": \\\"app.macro-deck.system.ask-question\\\", \\\"label\\\": \\\"Ask Question\\\", \\\"color\\\": \\\"#3b82f6\\\", \\\"integrationId\\\": \\\"app.macro-deck.system\\\", \\\"actionId\\\": \\\"ask-question\\\", \\\"parameters\\\": [{\\\"name\\\": \\\"kind\\\", \\\"type\\\": \\\"Choice\\\", \\\"label\\\": \\\"kind\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"confirm\\\"}, {\\\"name\\\": \\\"title\\\", \\\"type\\\": \\\"String\\\", \\\"label\\\": \\\"title\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"Restart the PC?\\\"}, {\\\"name\\\": \\\"message\\\", \\\"type\\\": \\\"String\\\", \\\"label\\\": \\\"message\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"Open programs will be closed.\\\"}, {\\\"name\\\": \\\"target\\\", \\\"type\\\": \\\"Choice\\\", \\\"label\\\": \\\"target\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"origin\\\"}, {\\\"name\\\": \\\"timeout\\\", \\\"type\\\": \\\"Duration\\\", \\\"label\\\": \\\"timeout\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": 30000}, {\\\"name\\\": \\\"answerVariable\\\", \\\"type\\\": \\\"Autocomplete\\\", \\\"label\\\": \\\"answerVariable\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"confirm_answer\\\"}, {\\\"name\\\": \\\"outcomeVariable\\\", \\\"type\\\": \\\"Autocomplete\\\", \\\"label\\\": \\\"outcomeVariable\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"confirm_outcome\\\"}]}, {\\\"id\\\": \\\"f2382df5-6398-41c2-b3e5-53ad9f2ef2dc\\\", \\\"type\\\": \\\"condition\\\", \\\"blockType\\\": \\\"ifElse\\\", \\\"label\\\": \\\"If / Else\\\", \\\"color\\\": \\\"#f59e0b\\\", \\\"branches\\\": [{\\\"id\\\": \\\"f41e2dbf-9b6c-475d-a87a-da1e9a48ca52\\\", \\\"kind\\\": \\\"if\\\", \\\"condition\\\": {\\\"kind\\\": \\\"compare\\\", \\\"id\\\": \\\"ea36b210-5af7-4d07-9707-f566612c291d\\\", \\\"left\\\": {\\\"$var\\\": \\\"confirm_outcome\\\"}, \\\"operator\\\": \\\"==\\\", \\\"right\\\": \\\"answered\\\"}, \\\"children\\\": [{\\\"id\\\": \\\"ac83cec8-a7c3-4383-a3cf-0a16ed5180bb\\\", \\\"type\\\": \\\"condition\\\", \\\"blockType\\\": \\\"ifElse\\\", \\\"label\\\": \\\"If / Else\\\", \\\"color\\\": \\\"#f59e0b\\\", \\\"branches\\\": [{\\\"id\\\": \\\"b3fa18d2-553a-4267-9206-fe047cedc2dd\\\", \\\"kind\\\": \\\"if\\\", \\\"condition\\\": {\\\"kind\\\": \\\"compare\\\", \\\"id\\\": \\\"85f1c883-2803-4951-bc91-ffb39ef77ace\\\", \\\"left\\\": {\\\"$var\\\": \\\"confirm_answer\\\"}, \\\"operator\\\": \\\"==\\\", \\\"right\\\": \\\"true\\\"}, \\\"children\\\": [{\\\"id\\\": \\\"065694b5-2e74-47ea-819f-1991894e5e5a\\\", \\\"type\\\": \\\"action\\\", \\\"blockType\\\": \\\"app.macro-deck.system.restart\\\", \\\"label\\\": \\\"restart\\\", \\\"color\\\": \\\"#3b82f6\\\", \\\"integrationId\\\": \\\"app.macro-deck.system\\\", \\\"actionId\\\": \\\"restart\\\", \\\"parameters\\\": [{\\\"name\\\": \\\"force\\\", \\\"type\\\": \\\"Boolean\\\", \\\"label\\\": \\\"force\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": false}]}]}]}]}]}]}]\", \"i18n\": {\"Restart\": {\"en\": \"Restart\", \"es\": \"Reiniciar\"}}}",
+      "height": 1,
+      "id": "e3b9e5d8-e9b1-42a4-9e64-7673a10d7a76",
+      "isPinned": false,
+      "positionX": 2,
+      "positionY": 2,
+      "type": "ActionButton",
+      "width": 1
+     },
+     {
+      "data": "{\"label\": \"Close app\", \"icon\": {\"type\": \"icon-pack\", \"reference\": \"01a25ab0-3a0a-74dc-92e1-e0057365910d\"}, \"backgroundColor\": \"#4a5568\", \"flows\": \"[{\\\"triggerId\\\": \\\"onShortPress\\\", \\\"triggerType\\\": \\\"onShortPress\\\", \\\"triggerLabel\\\": \\\"Short Press\\\", \\\"children\\\": [{\\\"id\\\": \\\"f9b7a7cf-5e7f-45ac-8ae7-6ff109e5f6d6\\\", \\\"type\\\": \\\"condition\\\", \\\"blockType\\\": \\\"ifElse\\\", \\\"label\\\": \\\"If / Else\\\", \\\"color\\\": \\\"#f59e0b\\\", \\\"branches\\\": [{\\\"id\\\": \\\"5d16a4da-1449-4693-b400-6d0bb252148d\\\", \\\"kind\\\": \\\"if\\\", \\\"condition\\\": {\\\"kind\\\": \\\"compare\\\", \\\"id\\\": \\\"1ffb35c9-1732-4cc2-8afc-e49d07dc4051\\\", \\\"left\\\": {\\\"$var\\\": \\\"system_os\\\"}, \\\"operator\\\": \\\"contains\\\", \\\"right\\\": \\\"Windows\\\"}, \\\"children\\\": [{\\\"id\\\": \\\"1b72813e-ea28-4b40-982e-64499eb84450\\\", \\\"type\\\": \\\"action\\\", \\\"blockType\\\": \\\"app.macro-deck.keyboard.press-key\\\", \\\"label\\\": \\\"Press Key\\\", \\\"color\\\": \\\"#3b82f6\\\", \\\"integrationId\\\": \\\"app.macro-deck.keyboard\\\", \\\"actionId\\\": \\\"press-key\\\", \\\"parameters\\\": [{\\\"name\\\": \\\"combo\\\", \\\"type\\\": \\\"keyboard-combo\\\", \\\"label\\\": \\\"combo\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": {\\\"modifiers\\\": [\\\"Alt\\\"], \\\"key\\\": \\\"F4\\\"}}, {\\\"name\\\": \\\"repeat\\\", \\\"type\\\": \\\"number\\\", \\\"label\\\": \\\"repeat\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": 1}, {\\\"name\\\": \\\"targetMode\\\", \\\"type\\\": \\\"choice\\\", \\\"label\\\": \\\"targetMode\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"focused\\\"}]}]}, {\\\"id\\\": \\\"a80e2184-53b0-4df2-8a6e-24344623ada3\\\", \\\"kind\\\": \\\"elseif\\\", \\\"condition\\\": {\\\"kind\\\": \\\"compare\\\", \\\"id\\\": \\\"b749ae0c-8393-41f1-b6ec-b793c96a465d\\\", \\\"left\\\": {\\\"$var\\\": \\\"system_os\\\"}, \\\"operator\\\": \\\"contains\\\", \\\"right\\\": \\\"mac\\\"}, \\\"children\\\": [{\\\"id\\\": \\\"aa436850-fd2a-4c99-b167-4290822385dc\\\", \\\"type\\\": \\\"action\\\", \\\"blockType\\\": \\\"app.macro-deck.keyboard.press-key\\\", \\\"label\\\": \\\"Press Key\\\", \\\"color\\\": \\\"#3b82f6\\\", \\\"integrationId\\\": \\\"app.macro-deck.keyboard\\\", \\\"actionId\\\": \\\"press-key\\\", \\\"parameters\\\": [{\\\"name\\\": \\\"combo\\\", \\\"type\\\": \\\"keyboard-combo\\\", \\\"label\\\": \\\"combo\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": {\\\"modifiers\\\": [\\\"Meta\\\"], \\\"key\\\": \\\"Q\\\"}}, {\\\"name\\\": \\\"repeat\\\", \\\"type\\\": \\\"number\\\", \\\"label\\\": \\\"repeat\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": 1}, {\\\"name\\\": \\\"targetMode\\\", \\\"type\\\": \\\"choice\\\", \\\"label\\\": \\\"targetMode\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"focused\\\"}]}]}, {\\\"id\\\": \\\"9440983e-7953-40cf-80f3-38082e9e5e33\\\", \\\"kind\\\": \\\"else\\\", \\\"children\\\": [{\\\"id\\\": \\\"4594ce27-9128-4e9c-b5a5-1fc33871c749\\\", \\\"type\\\": \\\"action\\\", \\\"blockType\\\": \\\"app.macro-deck.keyboard.press-key\\\", \\\"label\\\": \\\"Press Key\\\", \\\"color\\\": \\\"#3b82f6\\\", \\\"integrationId\\\": \\\"app.macro-deck.keyboard\\\", \\\"actionId\\\": \\\"press-key\\\", \\\"parameters\\\": [{\\\"name\\\": \\\"combo\\\", \\\"type\\\": \\\"keyboard-combo\\\", \\\"label\\\": \\\"combo\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": {\\\"modifiers\\\": [\\\"Alt\\\"], \\\"key\\\": \\\"F4\\\"}}, {\\\"name\\\": \\\"repeat\\\", \\\"type\\\": \\\"number\\\", \\\"label\\\": \\\"repeat\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": 1}, {\\\"name\\\": \\\"targetMode\\\", \\\"type\\\": \\\"choice\\\", \\\"label\\\": \\\"targetMode\\\", \\\"defaultValue\\\": null, \\\"widgetTypes\\\": [], \\\"value\\\": \\\"focused\\\"}]}]}]}]}]\", \"i18n\": {\"Close app\": {\"en\": \"Close app\", \"es\": \"Cerrar app\"}}}",
+      "height": 1,
+      "id": "df6ffb78-31ff-406e-a886-e69ec56e7c3b",
+      "isPinned": false,
+      "positionX": 4,
+      "positionY": 0,
+      "type": "ActionButton",
+      "width": 1
+     },
+     {
+      "data": "{\"orientation\": \"horizontal\", \"label\": \"Brightness\", \"showLabel\": true, \"showValue\": true, \"border\": {\"style\": \"off\"}, \"min\": 0, \"max\": 100, \"step\": 5, \"interaction\": \"absolute\", \"thresholdsEnabled\": false, \"flows\": [], \"valueVariable\": \"display_brightness\", \"i18n\": {\"Brightness\": {\"en\": \"Brightness\", \"es\": \"Brillo\"}}}",
+      "height": 1,
+      "id": "3a7b581d-ba91-4d52-b638-08c4d802c6ac",
+      "isPinned": false,
+      "positionX": 0,
+      "positionY": 1,
+      "type": "Slider",
+      "width": 3
      }
     ]
    }

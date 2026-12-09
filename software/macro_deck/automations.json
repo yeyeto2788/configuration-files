@@ -1,5 +1,254 @@
 [
  {
+  "name": "Display brightness",
+  "description": "Applies display_brightness (0-100, Utilities slider) to the built-in screen.",
+  "enabled": true,
+  "flows": [
+   {
+    "triggerId": "f61b8dad-752f-4349-b0b7-7d6491c1fc07",
+    "triggerType": "onEvent",
+    "triggerLabel": "Event",
+    "event": {
+     "providerId": "macro-deck",
+     "eventId": "variable-changed",
+     "eventName": "Variable changed",
+     "parameters": [
+      {
+       "name": "variable",
+       "type": "Autocomplete",
+       "label": "variable",
+       "value": "display_brightness"
+      }
+     ]
+    },
+    "children": [
+     {
+      "id": "2f646904-6b2d-4895-bff4-f5373636e890",
+      "type": "condition",
+      "blockType": "ifElse",
+      "label": "If / Else",
+      "color": "#f59e0b",
+      "branches": [
+       {
+        "id": "b3449d17-8117-4f65-bb11-89da2e28cd7e",
+        "kind": "if",
+        "condition": {
+         "kind": "compare",
+         "id": "30a7da95-e347-422b-bca4-b6c29bcfebbd",
+         "left": {
+          "$var": "system_os"
+         },
+         "operator": "contains",
+         "right": "Windows"
+        },
+        "children": [
+         {
+          "id": "c6e133cb-d908-4f01-b58a-e46612097fb4",
+          "type": "action",
+          "blockType": "app.macro-deck.system.run-command",
+          "label": "Run Command",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.system",
+          "actionId": "run-command",
+          "parameters": [
+           {
+            "name": "shell",
+            "type": "Choice",
+            "label": "shell",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "powershell"
+           },
+           {
+            "name": "command",
+            "type": "String",
+            "label": "command",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "$v = [int][math]::Round([double]'{{ vars.display_brightness }}'); Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorBrightnessMethods | Invoke-CimMethod -MethodName WmiSetBrightness -Arguments @{Timeout = [uint32]1; Brightness = [byte]$v} | Out-Null"
+           },
+           {
+            "name": "workingDirectory",
+            "type": "Folder",
+            "label": "workingDirectory",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "showWindow",
+            "type": "Boolean",
+            "label": "showWindow",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": false
+           },
+           {
+            "name": "outputVariable",
+            "type": "Autocomplete",
+            "label": "outputVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "timeout",
+            "type": "Number",
+            "label": "timeout",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": 15
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "6c572731-d37e-40fc-b18f-55363b231774",
+        "kind": "elseif",
+        "condition": {
+         "kind": "compare",
+         "id": "9cc671bb-7269-4d03-b447-c1ae8ea97a41",
+         "left": {
+          "$var": "system_os"
+         },
+         "operator": "contains",
+         "right": "mac"
+        },
+        "children": [
+         {
+          "id": "4c94d0e4-e0bc-4425-9aa4-577e444c6cea",
+          "type": "action",
+          "blockType": "app.macro-deck.system.run-command",
+          "label": "Run Command",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.system",
+          "actionId": "run-command",
+          "parameters": [
+           {
+            "name": "shell",
+            "type": "Choice",
+            "label": "shell",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "bash"
+           },
+           {
+            "name": "command",
+            "type": "String",
+            "label": "command",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "v=$(printf '%.0f' '{{ vars.display_brightness }}'); command -v brightness >/dev/null && brightness $(awk \"BEGIN{print $v/100}\")"
+           },
+           {
+            "name": "workingDirectory",
+            "type": "Folder",
+            "label": "workingDirectory",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "showWindow",
+            "type": "Boolean",
+            "label": "showWindow",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": false
+           },
+           {
+            "name": "outputVariable",
+            "type": "Autocomplete",
+            "label": "outputVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "timeout",
+            "type": "Number",
+            "label": "timeout",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": 15
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "2f59a3f2-3184-4c6d-aa75-cd85f4ac7380",
+        "kind": "else",
+        "children": [
+         {
+          "id": "c013bcd6-f661-41c6-8ac4-a4f8f5bbc2b3",
+          "type": "action",
+          "blockType": "app.macro-deck.system.run-command",
+          "label": "Run Command",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.system",
+          "actionId": "run-command",
+          "parameters": [
+           {
+            "name": "shell",
+            "type": "Choice",
+            "label": "shell",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "bash"
+           },
+           {
+            "name": "command",
+            "type": "String",
+            "label": "command",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "v=$(printf '%.0f' '{{ vars.display_brightness }}'); brightnessctl set \"$v%\" >/dev/null 2>&1 || xbacklight -set \"$v\""
+           },
+           {
+            "name": "workingDirectory",
+            "type": "Folder",
+            "label": "workingDirectory",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "showWindow",
+            "type": "Boolean",
+            "label": "showWindow",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": false
+           },
+           {
+            "name": "outputVariable",
+            "type": "Autocomplete",
+            "label": "outputVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": ""
+           },
+           {
+            "name": "timeout",
+            "type": "Number",
+            "label": "timeout",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": 15
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name": "Media playing",
   "description": "Sets media_playing (true/false) every 3 s from the OS media sessions; lights the Media buttons.",
   "enabled": true,

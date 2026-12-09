@@ -12,16 +12,6 @@
  {
   "folderName": "Firefox",
   "folderId": "08eae2a3-817b-409a-ada7-9c411820b83a",
-  "applicationIdentity": "C:\\usr\\lib\\firefox\\firefox",
-  "identityKind": "ExecutablePath",
-  "deviceName": "TomTom START 40",
-  "deviceId": "b9bceda2-afea-4ffa-a154-eb57050c3c58",
-  "returnOnFocusLoss": true,
-  "enabled": true
- },
- {
-  "folderName": "Firefox",
-  "folderId": "08eae2a3-817b-409a-ada7-9c411820b83a",
   "applicationIdentity": "org.mozilla.firefox",
   "identityKind": "BundleId",
   "deviceName": "TomTom START 40",
@@ -42,16 +32,6 @@
  {
   "folderName": "FreeCAD",
   "folderId": "edfb99be-cf90-4741-aded-0a4cf111535c",
-  "applicationIdentity": "C:\\usr\\bin\\freecad",
-  "identityKind": "ExecutablePath",
-  "deviceName": "TomTom START 40",
-  "deviceId": "b9bceda2-afea-4ffa-a154-eb57050c3c58",
-  "returnOnFocusLoss": true,
-  "enabled": true
- },
- {
-  "folderName": "FreeCAD",
-  "folderId": "edfb99be-cf90-4741-aded-0a4cf111535c",
   "applicationIdentity": "org.freecad.FreeCAD",
   "identityKind": "BundleId",
   "deviceName": "TomTom START 40",
@@ -63,16 +43,6 @@
   "folderName": "VS Code",
   "folderId": "bfc5d7b0-ca4b-40a9-a723-8566505eea12",
   "applicationIdentity": "C:\\Users\\User\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
-  "identityKind": "ExecutablePath",
-  "deviceName": "TomTom START 40",
-  "deviceId": "b9bceda2-afea-4ffa-a154-eb57050c3c58",
-  "returnOnFocusLoss": true,
-  "enabled": true
- },
- {
-  "folderName": "VS Code",
-  "folderId": "bfc5d7b0-ca4b-40a9-a723-8566505eea12",
-  "applicationIdentity": "C:\\usr\\share\\code\\code",
   "identityKind": "ExecutablePath",
   "deviceName": "TomTom START 40",
   "deviceId": "b9bceda2-afea-4ffa-a154-eb57050c3c58",

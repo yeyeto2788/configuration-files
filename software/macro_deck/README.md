@@ -105,6 +105,13 @@ variables then have to be copied by hand from the Variables page.
   Windows' foreground lock), retrying until it stays in front. Checked with
   `GetForegroundWindow`: in front at about 2.7 s on a cold start, at once when already open.
   The host's `system_focused_app` does not always notice that change.
+- Utilities: Shut down and Restart ask first on the device that was pressed (the system
+  "ask question" action, Yes/No). They run only on Yes; No, Close or no answer in 30 s does
+  nothing. Close app sends Alt+F4 (Windows, Linux) or Cmd+Q (macOS) to the focused window. The
+  Brightness slider sets the user variable `display_brightness` (0-100); the "Display
+  brightness" automation applies it on every change. Windows uses WMI and only the built-in
+  screen. Linux uses `brightnessctl` or `xbacklight`, and macOS the Homebrew `brightness` tool
+  (both untested). The slider does not follow changes made with the keyboard.
 - Media folder: rewind / fast-forward jump 10 s in the playing media session (Windows system
   media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
   through AppleScript on macOS). Verified on Windows with a test player; a player that does
@@ -114,11 +121,12 @@ variables then have to be copied by hand from the Variables page.
   Ctrl+` in VS Code, which macOS also binds to Control).
 - App folders open by themselves: focus rules send the TomTom to the FreeCAD, VS Code or
   Firefox folder while that application is in front, and back to the previous folder when it
-  loses focus. Each application has one rule per OS, because the host identifies applications by
-  executable path on Windows and Linux and by bundle id on macOS. The Linux paths
-  (`/usr/bin/freecad`, `/usr/share/code/code`, `/usr/lib/firefox/firefox`) are the usual package
-  locations: check `GET /api/system/running-applications` on that machine. On Linux, focus
-  tracking is limited under Wayland.
+  loses focus. The host identifies applications by executable path on Windows and Linux and by
+  bundle id on macOS. This profile has the Windows paths and the macOS bundle ids
+  (`org.freecad.FreeCAD`, `com.microsoft.VSCode`, `org.mozilla.firefox`). Linux rules cannot be
+  prepared from Windows: the Windows host rewrites `/usr/bin/freecad` as `C:\usr\bin\freecad`.
+  On a Linux host, create them there, taking the paths from
+  `GET /api/system/running-applications`. Under Wayland, focus tracking is limited.
 - App buttons without a folder (LocalSend) only light up while their application is in front
   (state mapping on `system_focused_app`, with the names each OS reports).
 - The "Media playing" automation polls every 3 s whether something is playing and writes

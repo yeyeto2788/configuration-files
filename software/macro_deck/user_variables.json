@@ -1,5 +1,20 @@
 [
  {
+  "name": "confirm_answer",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "confirm_outcome",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "display_brightness",
+  "type": "numeric",
+  "scope": "global"
+ },
+ {
   "name": "media_playing",
   "type": "text",
   "scope": "global"
