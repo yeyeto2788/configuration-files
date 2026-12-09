@@ -95,9 +95,12 @@ variables then have to be copied by hand from the Variables page.
 - Windows-only parts: application paths (VS Code, FreeCAD, Firefox, LocalSend) and the
   Deskflow restart, which runs the scheduled task `MacroDeck\RestartDeskflow` when it exists
   (no UAC prompt) and otherwise asks for elevation. Pressing keys in the UAC prompt from a flow
-  does not work: Windows shows it on the secure desktop, out of reach of other programs. Create the task once from an elevated
-  PowerShell:
-  `schtasks /Create /TN "MacroDeck\RestartDeskflow" /TR "powershell -NoProfile -WindowStyle Hidden -Command Restart-Service -Name Deskflow -Force" /SC ONCE /SD 01/01/2030 /ST 00:00 /RL HIGHEST /F`
+  does not work: Windows shows it on the secure desktop, out of reach of other programs. Create the task once
+  with [`../deskflow/restart_task.ps1`](../deskflow/README.md) (steps and checks there).
+- Media folder: rewind / fast-forward jump 10 s in the playing media session (Windows system
+  media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
+  through AppleScript on macOS). Verified on Windows with a test player; a player that does
+  not accept position changes from the system ignores them.
 - Most flows branch on `system_os` (Windows / macOS / Linux) for commands and Ctrl/Cmd. The
   shortcuts left unbranched are the same on all three (Ctrl+Tab in Firefox; Ctrl+Shift+G and
   Ctrl+` in VS Code, which macOS also binds to Control).
