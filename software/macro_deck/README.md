@@ -97,6 +97,14 @@ variables then have to be copied by hand from the Variables page.
   (no UAC prompt) and otherwise asks for elevation. Pressing keys in the UAC prompt from a flow
   does not work: Windows shows it on the secure desktop, out of reach of other programs. Create the task once
   with [`../deskflow/restart_task.ps1`](../deskflow/README.md) (steps and checks there).
+- Calculator (Utilities) on Windows: the Calculator is a Store (UWP) app. `calc.exe` only
+  starts it and exits, and its window belongs to `ApplicationFrameHost`, so "launch
+  application" with focus cannot bring it to the front. The button runs Windows PowerShell 5.1:
+  it opens `shell:AppsFolder\Microsoft.WindowsCalculator_8wekyb3d8bbwe!App`, waits for the
+  window, then calls `SetForegroundWindow` after a synthetic Alt key press (which lifts
+  Windows' foreground lock), retrying until it stays in front. Checked with
+  `GetForegroundWindow`: in front at about 2.7 s on a cold start, at once when already open.
+  The host's `system_focused_app` does not always notice that change.
 - Media folder: rewind / fast-forward jump 10 s in the playing media session (Windows system
   media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
   through AppleScript on macOS). Verified on Windows with a test player; a player that does
