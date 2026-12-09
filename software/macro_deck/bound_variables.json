@@ -1,0 +1,44 @@
+[
+ {
+  "name": "ha_climate_house_heater",
+  "integrationId": "app.macro-deck.homeassistant",
+  "resourceId": "entity/climate.house_heater/state",
+  "type": "text"
+ },
+ {
+  "name": "ha_climate_house_heater_action",
+  "integrationId": "app.macro-deck.homeassistant",
+  "resourceId": "entity/climate.house_heater/hvac_action",
+  "type": "text"
+ },
+ {
+  "name": "ha_climate_house_heater_preset",
+  "integrationId": "app.macro-deck.homeassistant",
+  "resourceId": "entity/climate.house_heater/preset_mode",
+  "type": "text"
+ },
+ {
+  "name": "ha_climate_house_heater_target",
+  "integrationId": "app.macro-deck.homeassistant",
+  "resourceId": "entity/climate.house_heater/temperature",
+  "type": "numeric"
+ },
+ {
+  "name": "ha_light_living_room_ceiling",
+  "integrationId": "app.macro-deck.homeassistant",
+  "resourceId": "entity/light.living_room_ceiling/state",
+  "type": "boolean"
+ },
+ {
+  "name": "ha_sensor_overall_house_humidity",
+  "integrationId": "app.macro-deck.homeassistant",
+  "resourceId": "entity/sensor.overall_house_humidity/state",
+  "type": "numeric"
+ },
+ {
+  "name": "ha_sensor_overall_house_temperature",
+  "integrationId": "app.macro-deck.homeassistant",
+  "resourceId": "entity/sensor.overall_house_temperature/state",
+  "type": "numeric"
+ }
+]
