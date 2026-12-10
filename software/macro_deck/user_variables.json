@@ -45,6 +45,26 @@
   "scope": "global"
  },
  {
+  "name": "ha_notice_answer",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "ha_notice_outcome",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "ha_notify_from",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "ha_notify_raw",
+  "type": "text",
+  "scope": "global"
+ },
+ {
   "name": "house_temperature",
   "type": "numeric",
   "scope": "global"

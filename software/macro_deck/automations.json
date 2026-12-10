@@ -1664,6 +1664,258 @@
   ]
  },
  {
+  "name": "HA notifications",
+  "description": "Home Assistant writes {\"title\",\"message\",\"ts\"} JSON to input_text.macro_deck_notify -> notice with OK on the TomTom. Skips values without a title and changes from unavailable/unknown (HA restart). HA only forwards state_changed to Macro Deck, so custom events never arrive.",
+  "enabled": true,
+  "flows": [
+   {
+    "triggerId": "85eef368-586e-4bc3-8111-4fa66565cfe9",
+    "triggerType": "onEvent",
+    "triggerLabel": "Event",
+    "event": {
+     "providerId": "app.macro-deck.homeassistant",
+     "eventId": "entity-state-changed",
+     "eventName": "Entity state changed",
+     "parameters": [
+      {
+       "name": "entityId",
+       "type": "Autocomplete",
+       "label": "entityId",
+       "value": "input_text.macro_deck_notify"
+      }
+     ]
+    },
+    "children": [
+     {
+      "id": "f84e10f1-3165-4f18-b5a2-5b349feeec0f",
+      "type": "action",
+      "blockType": "app.macro-deck.variables.set-variable",
+      "label": "Set Variable",
+      "color": "#3b82f6",
+      "integrationId": "app.macro-deck.variables",
+      "actionId": "set-variable",
+      "parameters": [
+       {
+        "name": "variable",
+        "type": "Autocomplete",
+        "label": "variable",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "ha_notify_raw"
+       },
+       {
+        "name": "operation",
+        "type": "Choice",
+        "label": "operation",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "set"
+       },
+       {
+        "name": "value",
+        "type": "String",
+        "label": "value",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "{{ event.toState }}"
+       }
+      ]
+     },
+     {
+      "id": "cbb37cb6-9191-4ba7-8a3c-db344d76c90c",
+      "type": "action",
+      "blockType": "app.macro-deck.variables.set-variable",
+      "label": "Set Variable",
+      "color": "#3b82f6",
+      "integrationId": "app.macro-deck.variables",
+      "actionId": "set-variable",
+      "parameters": [
+       {
+        "name": "variable",
+        "type": "Autocomplete",
+        "label": "variable",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "ha_notify_from"
+       },
+       {
+        "name": "operation",
+        "type": "Choice",
+        "label": "operation",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "set"
+       },
+       {
+        "name": "value",
+        "type": "String",
+        "label": "value",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "{{ event.fromState }}"
+       }
+      ]
+     },
+     {
+      "id": "1c3856f2-c178-4484-b072-e4f9fe2a07e3",
+      "type": "condition",
+      "blockType": "ifElse",
+      "label": "If / Else",
+      "color": "#f59e0b",
+      "branches": [
+       {
+        "id": "fc6fa929-8853-4927-853a-77954c24e9a0",
+        "kind": "if",
+        "condition": {
+         "kind": "compare",
+         "id": "c001a5b8-cc90-4444-b5f8-7d69a08e4f27",
+         "left": {
+          "$var": "ha_notify_raw"
+         },
+         "operator": "contains",
+         "right": "\"title\""
+        },
+        "children": [
+         {
+          "id": "2910c168-bc03-4ea8-b12f-55c67c4fa6ca",
+          "type": "condition",
+          "blockType": "ifElse",
+          "label": "If / Else",
+          "color": "#f59e0b",
+          "branches": [
+           {
+            "id": "0cbc3489-5a57-453c-8286-46f218c6707e",
+            "kind": "if",
+            "condition": {
+             "kind": "compare",
+             "id": "b1840f5f-cca1-48dd-8e6d-181fb939bc75",
+             "left": {
+              "$var": "ha_notify_from"
+             },
+             "operator": "!=",
+             "right": "unavailable"
+            },
+            "children": [
+             {
+              "id": "09bb173a-6ad8-43a8-81ef-beb041979d0c",
+              "type": "condition",
+              "blockType": "ifElse",
+              "label": "If / Else",
+              "color": "#f59e0b",
+              "branches": [
+               {
+                "id": "6c3b0820-6705-4724-8dc4-cbe7f3a13af1",
+                "kind": "if",
+                "condition": {
+                 "kind": "compare",
+                 "id": "ebe6ddbb-fe33-46d3-8081-e09c284de26c",
+                 "left": {
+                  "$var": "ha_notify_from"
+                 },
+                 "operator": "!=",
+                 "right": "unknown"
+                },
+                "children": [
+                 {
+                  "id": "ef53fda3-3e73-43b6-9379-c3927b16ae14",
+                  "type": "action",
+                  "blockType": "app.macro-deck.system.ask-question",
+                  "label": "Ask Question",
+                  "color": "#3b82f6",
+                  "integrationId": "app.macro-deck.system",
+                  "actionId": "ask-question",
+                  "parameters": [
+                   {
+                    "name": "kind",
+                    "type": "Choice",
+                    "label": "kind",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "choose"
+                   },
+                   {
+                    "name": "title",
+                    "type": "String",
+                    "label": "title",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "{{ (vars.ha_notify_raw | object.from_json).title }}"
+                   },
+                   {
+                    "name": "message",
+                    "type": "String",
+                    "label": "message",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "{{ (vars.ha_notify_raw | object.from_json).message }}"
+                   },
+                   {
+                    "name": "choices",
+                    "type": "String",
+                    "label": "choices",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "OK"
+                   },
+                   {
+                    "name": "target",
+                    "type": "Choice",
+                    "label": "target",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "device"
+                   },
+                   {
+                    "name": "deviceId",
+                    "type": "DynamicChoice",
+                    "label": "deviceId",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "b9bceda2-afea-4ffa-a154-eb57050c3c58"
+                   },
+                   {
+                    "name": "timeout",
+                    "type": "Duration",
+                    "label": "timeout",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": 540000
+                   },
+                   {
+                    "name": "answerVariable",
+                    "type": "Autocomplete",
+                    "label": "answerVariable",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "ha_notice_answer"
+                   },
+                   {
+                    "name": "outcomeVariable",
+                    "type": "Autocomplete",
+                    "label": "outcomeVariable",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "ha_notice_outcome"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name": "Media playing",
   "description": "Sets media_playing (true/false) every 3 s from the OS media sessions; lights the Media buttons.",
   "enabled": true,

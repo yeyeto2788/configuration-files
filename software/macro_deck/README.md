@@ -144,6 +144,29 @@ variables then have to be copied by hand from the Variables page.
 - Back buttons (every folder): a short press goes to the previous folder (FreeCAD: to the
   parent folder). A long press opens Home on the device that pressed it (change-folder with
   no device). With no history, the TomTom app sends Back to Home too.
+- Home Assistant notifications on the TomTom ("HA notifications" automation). Only
+  `state_changed` events from Home Assistant reach the host (the HA user is not an admin), so
+  the bridge is a text helper. In HA, create `input_text.macro_deck_notify` with max length
+  255, and an automation that writes JSON to it, for example for every new persistent
+  notification:
+
+  ```yaml
+  triggers:
+    - trigger: persistent_notification
+      update_type: added
+  actions:
+    - action: input_text.set_value
+      target: {entity_id: input_text.macro_deck_notify}
+      data:
+        value: >-
+          {{ {'title': (trigger.notification.title or 'Home Assistant')[:60],
+              'message': trigger.notification.message[:150],
+              'ts': now().timestamp() | int} | to_json }}
+  ```
+
+  The `ts` field makes repeated messages still change the state. Macro Deck shows the title and
+  message with OK / Cancel on the TomTom. It skips values without a title and changes from
+  unavailable/unknown (HA restarts). Notices queue one at a time; each stays open up to 9 min.
 - Media folder: rewind / fast-forward jump 10 s in the playing media session (Windows system
   media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
   through AppleScript on macOS). Verified on Windows with a test player; a player that does
