@@ -45,6 +45,11 @@
   "scope": "global"
  },
  {
+  "name": "house_temperature",
+  "type": "numeric",
+  "scope": "global"
+ },
+ {
   "name": "link_answer",
   "type": "text",
   "scope": "global"

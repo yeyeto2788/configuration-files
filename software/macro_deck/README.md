@@ -128,6 +128,13 @@ variables then have to be copied by hand from the Variables page.
     an open Firefox and drops the link.
   - TomTom home on connect: when the TomTom connects it waits 2 s and shows Home. The wait
     is needed: without it the panel's own folder report wins.
+- Temperature graph (Automations) reads `house_temperature`: a user template variable with
+  1 decimal that copies `ha_sensor_overall_house_temperature`. The host rounds the Home
+  Assistant variable to whole degrees, and the precision of integration variables cannot be
+  changed.
+- "Show Macro Deck notification" (toast) reaches only the device whose button press ran it.
+  From an automation it stays in the host's notification list. To reach the TomTom from an
+  automation, use "Ask question" with target device (kind choose, a single "OK" choice).
 - Media folder: rewind / fast-forward jump 10 s in the playing media session (Windows system
   media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
   through AppleScript on macOS). Verified on Windows with a test player; a player that does
