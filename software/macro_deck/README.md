@@ -135,6 +135,12 @@ variables then have to be copied by hand from the Variables page.
 - "Show Macro Deck notification" (toast) reaches only the device whose button press ran it.
   From an automation it stays in the host's notification list. To reach the TomTom from an
   automation, use "Ask question" with target device (kind choose, a single "OK" choice).
+- Thermostat button (Automations) is a toggle. If the target is below 20 it sets 20 °C
+  without a preset (Home Assistant reports preset `none`, and the label shows "Boost 20°").
+  If the target is 20 or more it sets preset comfort, which restores its 19.5. Do not send
+  the temperature and the preset in the same action: Home Assistant applies the preset last,
+  and it resets the target. The label uses `string.replace "none" "boost" | string.capitalize`,
+  because host templates have no `if` or `?:`.
 - Media folder: rewind / fast-forward jump 10 s in the playing media session (Windows system
   media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
   through AppleScript on macOS). Verified on Windows with a test player; a player that does
