@@ -1,5 +1,1420 @@
 [
  {
+  "name": "AdGuard reminder",
+  "description": "Every 5 min: after 30 min with AdGuard protection off, asks on the TomTom to turn it back on (No: asks again in 30 min).",
+  "enabled": true,
+  "flows": [
+   {
+    "triggerId": "5a6107dc-5154-4255-8669-49a966134df7",
+    "triggerType": "onEvent",
+    "triggerLabel": "Event",
+    "event": {
+     "providerId": "time",
+     "eventId": "interval",
+     "eventName": "Every X",
+     "parameters": [
+      {
+       "name": "every",
+       "type": "Number",
+       "label": "every",
+       "value": 5
+      },
+      {
+       "name": "unit",
+       "type": "Choice",
+       "label": "unit",
+       "value": "minutes"
+      }
+     ]
+    },
+    "children": [
+     {
+      "id": "e0330f1e-7f85-44dc-9292-d23451c9a371",
+      "type": "action",
+      "blockType": "app.macro-deck.homeassistant.get-entity-state",
+      "label": "Get Entity State",
+      "color": "#3b82f6",
+      "integrationId": "app.macro-deck.homeassistant",
+      "actionId": "get-entity-state",
+      "parameters": [
+       {
+        "name": "entity",
+        "type": "Autocomplete",
+        "label": "entity",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "switch.adguard_home_protection"
+       },
+       {
+        "name": "attribute",
+        "type": "Autocomplete",
+        "label": "attribute",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": ""
+       },
+       {
+        "name": "variable",
+        "type": "Autocomplete",
+        "label": "variable",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "adguard_state"
+       }
+      ]
+     },
+     {
+      "id": "b4cb522f-1bf5-490f-b835-f77a579f52b3",
+      "type": "condition",
+      "blockType": "ifElse",
+      "label": "If / Else",
+      "color": "#f59e0b",
+      "branches": [
+       {
+        "id": "1845f5ce-b6bb-4776-a3c7-9a0c0624ee8b",
+        "kind": "if",
+        "condition": {
+         "kind": "compare",
+         "id": "f5c80452-9567-442a-9629-4cd35d3329bf",
+         "left": {
+          "$var": "adguard_state"
+         },
+         "operator": "==",
+         "right": "off"
+        },
+        "children": [
+         {
+          "id": "cc116999-2458-425c-898b-a4df0a5eb1de",
+          "type": "action",
+          "blockType": "app.macro-deck.variables.set-variable",
+          "label": "Set Variable",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.variables",
+          "actionId": "set-variable",
+          "parameters": [
+           {
+            "name": "variable",
+            "type": "Autocomplete",
+            "label": "variable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "adguard_off_minutes"
+           },
+           {
+            "name": "operation",
+            "type": "Choice",
+            "label": "operation",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "add"
+           },
+           {
+            "name": "value",
+            "type": "String",
+            "label": "value",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "5"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "560d62e2-ba5e-4be8-b673-72ac55bfbc52",
+        "kind": "else",
+        "children": [
+         {
+          "id": "842bad09-1103-45a8-808c-734c17dc80cc",
+          "type": "action",
+          "blockType": "app.macro-deck.variables.set-variable",
+          "label": "Set Variable",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.variables",
+          "actionId": "set-variable",
+          "parameters": [
+           {
+            "name": "variable",
+            "type": "Autocomplete",
+            "label": "variable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "adguard_off_minutes"
+           },
+           {
+            "name": "operation",
+            "type": "Choice",
+            "label": "operation",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "set"
+           },
+           {
+            "name": "value",
+            "type": "String",
+            "label": "value",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bb793d97-267f-487b-abbb-0d2e8f3936a7",
+      "type": "condition",
+      "blockType": "ifElse",
+      "label": "If / Else",
+      "color": "#f59e0b",
+      "branches": [
+       {
+        "id": "d2660e0f-0a78-4129-9d2b-c7a441d648bd",
+        "kind": "if",
+        "condition": {
+         "kind": "compare",
+         "id": "40d1e0e6-e020-4d22-8a56-e43493980177",
+         "left": {
+          "$var": "adguard_off_minutes"
+         },
+         "operator": ">=",
+         "right": "30"
+        },
+        "children": [
+         {
+          "id": "9d1e8752-4377-4dc9-981e-ffff9ba5a738",
+          "type": "action",
+          "blockType": "app.macro-deck.variables.set-variable",
+          "label": "Set Variable",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.variables",
+          "actionId": "set-variable",
+          "parameters": [
+           {
+            "name": "variable",
+            "type": "Autocomplete",
+            "label": "variable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "adguard_off_minutes"
+           },
+           {
+            "name": "operation",
+            "type": "Choice",
+            "label": "operation",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "set"
+           },
+           {
+            "name": "value",
+            "type": "String",
+            "label": "value",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "0"
+           }
+          ]
+         },
+         {
+          "id": "bf02ff4c-88b5-40b4-8514-fcfa934f9e72",
+          "type": "action",
+          "blockType": "app.macro-deck.system.ask-question",
+          "label": "Ask Question",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.system",
+          "actionId": "ask-question",
+          "parameters": [
+           {
+            "name": "kind",
+            "type": "Choice",
+            "label": "kind",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "confirm"
+           },
+           {
+            "name": "title",
+            "type": "String",
+            "label": "title",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "AdGuard is off"
+           },
+           {
+            "name": "message",
+            "type": "String",
+            "label": "message",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "Protection has been off for 30 min. Turn it back on?"
+           },
+           {
+            "name": "target",
+            "type": "Choice",
+            "label": "target",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "device"
+           },
+           {
+            "name": "deviceId",
+            "type": "DynamicChoice",
+            "label": "deviceId",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "b9bceda2-afea-4ffa-a154-eb57050c3c58"
+           },
+           {
+            "name": "timeout",
+            "type": "Duration",
+            "label": "timeout",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": 60000
+           },
+           {
+            "name": "answerVariable",
+            "type": "Autocomplete",
+            "label": "answerVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "adguard_answer"
+           },
+           {
+            "name": "outcomeVariable",
+            "type": "Autocomplete",
+            "label": "outcomeVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "adguard_outcome"
+           }
+          ]
+         },
+         {
+          "id": "2bcd6dcd-86b4-40e5-84ae-463692b231b5",
+          "type": "condition",
+          "blockType": "ifElse",
+          "label": "If / Else",
+          "color": "#f59e0b",
+          "branches": [
+           {
+            "id": "dccfbd23-c3ed-46ea-87cc-ddfe51ad993c",
+            "kind": "if",
+            "condition": {
+             "kind": "compare",
+             "id": "e6c9ce38-f162-4d35-bba0-72e2a4e2d466",
+             "left": {
+              "$var": "adguard_outcome"
+             },
+             "operator": "==",
+             "right": "answered"
+            },
+            "children": [
+             {
+              "id": "277627ef-c21e-4263-9c1a-79c9a0990808",
+              "type": "condition",
+              "blockType": "ifElse",
+              "label": "If / Else",
+              "color": "#f59e0b",
+              "branches": [
+               {
+                "id": "daf4198e-5897-4862-94f7-c3fa07c05d4e",
+                "kind": "if",
+                "condition": {
+                 "kind": "compare",
+                 "id": "60cc72f5-5c37-46cb-87a3-261eb8948412",
+                 "left": {
+                  "$var": "adguard_answer"
+                 },
+                 "operator": "==",
+                 "right": "true"
+                },
+                "children": [
+                 {
+                  "id": "19039f4c-0753-46cc-8624-0a49a95d3065",
+                  "type": "action",
+                  "blockType": "app.macro-deck.homeassistant.turn-on",
+                  "label": "Turn On",
+                  "color": "#3b82f6",
+                  "integrationId": "app.macro-deck.homeassistant",
+                  "actionId": "turn-on",
+                  "parameters": [
+                   {
+                    "name": "entities",
+                    "type": "MultiSelect",
+                    "label": "entities",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": [
+                     "switch.adguard_home_protection"
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Break reminder",
+  "description": "Counts minutes with FreeCAD or VS Code in front (reset while locked); at 50 asks on the TomTom: Yes locks the PC, No asks again in 10 min.",
+  "enabled": true,
+  "flows": [
+   {
+    "triggerId": "3b61f56f-a2c9-44f0-aeac-2f3a72202251",
+    "triggerType": "onEvent",
+    "triggerLabel": "Event",
+    "event": {
+     "providerId": "time",
+     "eventId": "interval",
+     "eventName": "Every X",
+     "parameters": [
+      {
+       "name": "every",
+       "type": "Number",
+       "label": "every",
+       "value": 1
+      },
+      {
+       "name": "unit",
+       "type": "Choice",
+       "label": "unit",
+       "value": "minutes"
+      }
+     ]
+    },
+    "children": [
+     {
+      "id": "c39ef006-7478-46c3-81cc-5cc2d83fae66",
+      "type": "condition",
+      "blockType": "ifElse",
+      "label": "If / Else",
+      "color": "#f59e0b",
+      "branches": [
+       {
+        "id": "4db70558-168b-4688-9320-0370189b8cf7",
+        "kind": "if",
+        "condition": {
+         "kind": "compare",
+         "id": "ab49a8fc-9c70-45d8-90b4-6c21e4206c59",
+         "left": {
+          "$var": "system_locked"
+         },
+         "operator": "==",
+         "right": "true"
+        },
+        "children": [
+         {
+          "id": "6265a65a-dda0-41de-a7d6-46f3a667107a",
+          "type": "action",
+          "blockType": "app.macro-deck.variables.set-variable",
+          "label": "Set Variable",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.variables",
+          "actionId": "set-variable",
+          "parameters": [
+           {
+            "name": "variable",
+            "type": "Autocomplete",
+            "label": "variable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "work_minutes"
+           },
+           {
+            "name": "operation",
+            "type": "Choice",
+            "label": "operation",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "set"
+           },
+           {
+            "name": "value",
+            "type": "String",
+            "label": "value",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "0"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "e2dd63a9-1caa-436b-9024-dad4c8b3c886",
+        "kind": "else",
+        "children": [
+         {
+          "id": "cff7750b-21aa-48ff-9c52-bb3c69072ec1",
+          "type": "condition",
+          "blockType": "ifElse",
+          "label": "If / Else",
+          "color": "#f59e0b",
+          "branches": [
+           {
+            "id": "aab10925-fa65-4230-9245-c723a3c4a1de",
+            "kind": "if",
+            "condition": {
+             "kind": "compare",
+             "id": "4a89394e-f4ed-4c48-8cac-51c2f732c18a",
+             "left": {
+              "$var": "system_focused_app"
+             },
+             "operator": "==",
+             "right": "freecad"
+            },
+            "children": [
+             {
+              "id": "e9beceb9-010b-43a9-9030-a8a22b42dd71",
+              "type": "action",
+              "blockType": "app.macro-deck.variables.set-variable",
+              "label": "Set Variable",
+              "color": "#3b82f6",
+              "integrationId": "app.macro-deck.variables",
+              "actionId": "set-variable",
+              "parameters": [
+               {
+                "name": "variable",
+                "type": "Autocomplete",
+                "label": "variable",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "work_minutes"
+               },
+               {
+                "name": "operation",
+                "type": "Choice",
+                "label": "operation",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "add"
+               },
+               {
+                "name": "value",
+                "type": "String",
+                "label": "value",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "9bdf9051-28c2-4123-bd96-99a739272c3c",
+          "type": "condition",
+          "blockType": "ifElse",
+          "label": "If / Else",
+          "color": "#f59e0b",
+          "branches": [
+           {
+            "id": "423e5215-e47e-4c57-8153-ddbec4df4b5c",
+            "kind": "if",
+            "condition": {
+             "kind": "compare",
+             "id": "e72e848e-d914-4d7b-926c-86de1af7590f",
+             "left": {
+              "$var": "system_focused_app"
+             },
+             "operator": "==",
+             "right": "FreeCAD"
+            },
+            "children": [
+             {
+              "id": "edc7a597-33a6-4ba3-bb3e-1ff45ba2cebf",
+              "type": "action",
+              "blockType": "app.macro-deck.variables.set-variable",
+              "label": "Set Variable",
+              "color": "#3b82f6",
+              "integrationId": "app.macro-deck.variables",
+              "actionId": "set-variable",
+              "parameters": [
+               {
+                "name": "variable",
+                "type": "Autocomplete",
+                "label": "variable",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "work_minutes"
+               },
+               {
+                "name": "operation",
+                "type": "Choice",
+                "label": "operation",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "add"
+               },
+               {
+                "name": "value",
+                "type": "String",
+                "label": "value",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "fc380b23-b01d-4c1c-96ed-f2e84764efc9",
+          "type": "condition",
+          "blockType": "ifElse",
+          "label": "If / Else",
+          "color": "#f59e0b",
+          "branches": [
+           {
+            "id": "561ad0cd-8ce2-44ef-828d-0a2e666965b3",
+            "kind": "if",
+            "condition": {
+             "kind": "compare",
+             "id": "6d0ea865-ea42-4653-923c-a9ddec94478a",
+             "left": {
+              "$var": "system_focused_app"
+             },
+             "operator": "==",
+             "right": "Code"
+            },
+            "children": [
+             {
+              "id": "ab62b069-79a8-4608-9c12-5afdbb3676ac",
+              "type": "action",
+              "blockType": "app.macro-deck.variables.set-variable",
+              "label": "Set Variable",
+              "color": "#3b82f6",
+              "integrationId": "app.macro-deck.variables",
+              "actionId": "set-variable",
+              "parameters": [
+               {
+                "name": "variable",
+                "type": "Autocomplete",
+                "label": "variable",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "work_minutes"
+               },
+               {
+                "name": "operation",
+                "type": "Choice",
+                "label": "operation",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "add"
+               },
+               {
+                "name": "value",
+                "type": "String",
+                "label": "value",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bbc15466-e2d1-4dbd-93d5-5c10872d84e4",
+          "type": "condition",
+          "blockType": "ifElse",
+          "label": "If / Else",
+          "color": "#f59e0b",
+          "branches": [
+           {
+            "id": "1d48d854-5b89-46c7-a2f6-7ef866593310",
+            "kind": "if",
+            "condition": {
+             "kind": "compare",
+             "id": "aa91e498-b0b1-4d44-9bfa-b3335aeb105a",
+             "left": {
+              "$var": "system_focused_app"
+             },
+             "operator": "==",
+             "right": "code"
+            },
+            "children": [
+             {
+              "id": "9ca99f3b-7c89-4dea-a768-94554689be03",
+              "type": "action",
+              "blockType": "app.macro-deck.variables.set-variable",
+              "label": "Set Variable",
+              "color": "#3b82f6",
+              "integrationId": "app.macro-deck.variables",
+              "actionId": "set-variable",
+              "parameters": [
+               {
+                "name": "variable",
+                "type": "Autocomplete",
+                "label": "variable",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "work_minutes"
+               },
+               {
+                "name": "operation",
+                "type": "Choice",
+                "label": "operation",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "add"
+               },
+               {
+                "name": "value",
+                "type": "String",
+                "label": "value",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d90e8939-a15b-4c69-bf0c-44568c9314dc",
+      "type": "condition",
+      "blockType": "ifElse",
+      "label": "If / Else",
+      "color": "#f59e0b",
+      "branches": [
+       {
+        "id": "17ec7f58-7f56-4918-a682-69834c5ff0c6",
+        "kind": "if",
+        "condition": {
+         "kind": "compare",
+         "id": "abf8e8a3-10b2-44c4-9b21-df05b287126f",
+         "left": {
+          "$var": "work_minutes"
+         },
+         "operator": ">=",
+         "right": "50"
+        },
+        "children": [
+         {
+          "id": "b03167f9-eb78-41ea-ba09-cbb0c0819e30",
+          "type": "action",
+          "blockType": "app.macro-deck.variables.set-variable",
+          "label": "Set Variable",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.variables",
+          "actionId": "set-variable",
+          "parameters": [
+           {
+            "name": "variable",
+            "type": "Autocomplete",
+            "label": "variable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "work_minutes"
+           },
+           {
+            "name": "operation",
+            "type": "Choice",
+            "label": "operation",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "set"
+           },
+           {
+            "name": "value",
+            "type": "String",
+            "label": "value",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "0"
+           }
+          ]
+         },
+         {
+          "id": "bb2ac98e-0a5a-4745-964d-c84f22604d28",
+          "type": "action",
+          "blockType": "app.macro-deck.system.ask-question",
+          "label": "Ask Question",
+          "color": "#3b82f6",
+          "integrationId": "app.macro-deck.system",
+          "actionId": "ask-question",
+          "parameters": [
+           {
+            "name": "kind",
+            "type": "Choice",
+            "label": "kind",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "confirm"
+           },
+           {
+            "name": "title",
+            "type": "String",
+            "label": "title",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "Time for a break?"
+           },
+           {
+            "name": "message",
+            "type": "String",
+            "label": "message",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "50 min with FreeCAD / VS Code. Yes locks the PC."
+           },
+           {
+            "name": "target",
+            "type": "Choice",
+            "label": "target",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "device"
+           },
+           {
+            "name": "deviceId",
+            "type": "DynamicChoice",
+            "label": "deviceId",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "b9bceda2-afea-4ffa-a154-eb57050c3c58"
+           },
+           {
+            "name": "timeout",
+            "type": "Duration",
+            "label": "timeout",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": 60000
+           },
+           {
+            "name": "answerVariable",
+            "type": "Autocomplete",
+            "label": "answerVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "break_answer"
+           },
+           {
+            "name": "outcomeVariable",
+            "type": "Autocomplete",
+            "label": "outcomeVariable",
+            "defaultValue": null,
+            "widgetTypes": [],
+            "value": "break_outcome"
+           }
+          ]
+         },
+         {
+          "id": "a96828e2-94b0-4a61-b99e-ee76cc3f5348",
+          "type": "condition",
+          "blockType": "ifElse",
+          "label": "If / Else",
+          "color": "#f59e0b",
+          "branches": [
+           {
+            "id": "0a30e9e5-3b35-4d21-a9ef-db8dc6efc124",
+            "kind": "if",
+            "condition": {
+             "kind": "compare",
+             "id": "99f633c4-c3e1-416c-bb86-84eb76a27fbc",
+             "left": {
+              "$var": "break_outcome"
+             },
+             "operator": "==",
+             "right": "answered"
+            },
+            "children": [
+             {
+              "id": "a5f8f661-dd6c-42cd-b8d0-1bd8474dbbae",
+              "type": "condition",
+              "blockType": "ifElse",
+              "label": "If / Else",
+              "color": "#f59e0b",
+              "branches": [
+               {
+                "id": "06ca5b1c-b220-44e7-a32c-2814f55dc0ee",
+                "kind": "if",
+                "condition": {
+                 "kind": "compare",
+                 "id": "f359fcfb-c385-4371-b527-0e129520498a",
+                 "left": {
+                  "$var": "break_answer"
+                 },
+                 "operator": "==",
+                 "right": "true"
+                },
+                "children": [
+                 {
+                  "id": "07fb9ab8-9dfa-4006-8825-67918f18659d",
+                  "type": "action",
+                  "blockType": "app.macro-deck.system.lock-computer",
+                  "label": "Lock Computer",
+                  "color": "#3b82f6",
+                  "integrationId": "app.macro-deck.system",
+                  "actionId": "lock-computer",
+                  "parameters": []
+                 }
+                ]
+               },
+               {
+                "id": "e5f89e32-fa23-472d-b5de-fa476e47ff6e",
+                "kind": "else",
+                "children": [
+                 {
+                  "id": "0cd8c3b3-1d7e-4451-bc9b-e59eee62217e",
+                  "type": "action",
+                  "blockType": "app.macro-deck.variables.set-variable",
+                  "label": "Set Variable",
+                  "color": "#3b82f6",
+                  "integrationId": "app.macro-deck.variables",
+                  "actionId": "set-variable",
+                  "parameters": [
+                   {
+                    "name": "variable",
+                    "type": "Autocomplete",
+                    "label": "variable",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "work_minutes"
+                   },
+                   {
+                    "name": "operation",
+                    "type": "Choice",
+                    "label": "operation",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "set"
+                   },
+                   {
+                    "name": "value",
+                    "type": "String",
+                    "label": "value",
+                    "defaultValue": null,
+                    "widgetTypes": [],
+                    "value": "40"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Copied link",
+  "description": "When a web link is copied outside Firefox, asks on the TomTom whether to open it in Firefox.",
+  "enabled": true,
+  "flows": [
+   {
+    "triggerId": "70cc7ad9-66d8-4fe5-9a25-9122f7e44788",
+    "triggerType": "onEvent",
+    "triggerLabel": "Event",
+    "event": {
+     "providerId": "app.macro-deck.clipboard",
+     "eventId": "text-matched",
+     "eventName": "Text matched",
+     "parameters": [
+      {
+       "name": "pattern",
+       "type": "String",
+       "label": "pattern",
+       "value": "^https?://[A-Za-z0-9._~:/?#@%=&+,;!*()\\[\\]'-]+$"
+      }
+     ]
+    },
+    "children": [
+     {
+      "id": "8f9ad13d-389b-4d48-9a27-830e6f6c2c45",
+      "type": "condition",
+      "blockType": "ifElse",
+      "label": "If / Else",
+      "color": "#f59e0b",
+      "branches": [
+       {
+        "id": "7c7411bb-de68-4890-8dc7-0caa3354293e",
+        "kind": "if",
+        "condition": {
+         "kind": "compare",
+         "id": "24efdd23-d8cc-45ac-a704-644c7f3ce8a4",
+         "left": {
+          "$var": "system_focused_app"
+         },
+         "operator": "!=",
+         "right": "firefox"
+        },
+        "children": [
+         {
+          "id": "68be5afd-a171-47b8-a9db-016a725022c5",
+          "type": "condition",
+          "blockType": "ifElse",
+          "label": "If / Else",
+          "color": "#f59e0b",
+          "branches": [
+           {
+            "id": "04195bc0-ab0f-4536-947f-d2737e799bfa",
+            "kind": "if",
+            "condition": {
+             "kind": "compare",
+             "id": "73215872-5b53-4cc2-93eb-a75ef5a7fcd7",
+             "left": {
+              "$var": "system_focused_app"
+             },
+             "operator": "!=",
+             "right": "Firefox"
+            },
+            "children": [
+             {
+              "id": "56726c40-620e-4996-be94-56ce74a2292e",
+              "type": "action",
+              "blockType": "app.macro-deck.system.ask-question",
+              "label": "Ask Question",
+              "color": "#3b82f6",
+              "integrationId": "app.macro-deck.system",
+              "actionId": "ask-question",
+              "parameters": [
+               {
+                "name": "kind",
+                "type": "Choice",
+                "label": "kind",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "confirm"
+               },
+               {
+                "name": "title",
+                "type": "String",
+                "label": "title",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "Open link in Firefox?"
+               },
+               {
+                "name": "message",
+                "type": "String",
+                "label": "message",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "{{ event.text }}"
+               },
+               {
+                "name": "target",
+                "type": "Choice",
+                "label": "target",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "device"
+               },
+               {
+                "name": "deviceId",
+                "type": "DynamicChoice",
+                "label": "deviceId",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "b9bceda2-afea-4ffa-a154-eb57050c3c58"
+               },
+               {
+                "name": "timeout",
+                "type": "Duration",
+                "label": "timeout",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": 30000
+               },
+               {
+                "name": "answerVariable",
+                "type": "Autocomplete",
+                "label": "answerVariable",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "link_answer"
+               },
+               {
+                "name": "outcomeVariable",
+                "type": "Autocomplete",
+                "label": "outcomeVariable",
+                "defaultValue": null,
+                "widgetTypes": [],
+                "value": "link_outcome"
+               }
+              ]
+             },
+             {
+              "id": "eb27387d-caee-479b-911c-1f756bf3a742",
+              "type": "condition",
+              "blockType": "ifElse",
+              "label": "If / Else",
+              "color": "#f59e0b",
+              "branches": [
+               {
+                "id": "d6799b73-406f-4f44-91ab-97571da177ba",
+                "kind": "if",
+                "condition": {
+                 "kind": "compare",
+                 "id": "2d874d68-6089-45f3-bc0f-d662abf74254",
+                 "left": {
+                  "$var": "link_outcome"
+                 },
+                 "operator": "==",
+                 "right": "answered"
+                },
+                "children": [
+                 {
+                  "id": "7f4838da-6cdf-4078-89f4-42faeba37e4d",
+                  "type": "condition",
+                  "blockType": "ifElse",
+                  "label": "If / Else",
+                  "color": "#f59e0b",
+                  "branches": [
+                   {
+                    "id": "4c800e86-0e74-44a4-ab55-4d93da664e3b",
+                    "kind": "if",
+                    "condition": {
+                     "kind": "compare",
+                     "id": "028be931-6357-4100-a187-6ae7ae8ff7c4",
+                     "left": {
+                      "$var": "link_answer"
+                     },
+                     "operator": "==",
+                     "right": "true"
+                    },
+                    "children": [
+                     {
+                      "id": "2dbaba55-1c65-46df-b1eb-a0acd0037dd5",
+                      "type": "condition",
+                      "blockType": "ifElse",
+                      "label": "If / Else",
+                      "color": "#f59e0b",
+                      "branches": [
+                       {
+                        "id": "fbe0ef2c-33a2-40b7-b627-4ca516391dcb",
+                        "kind": "if",
+                        "condition": {
+                         "kind": "compare",
+                         "id": "bd54a92a-2f3f-4ea9-baf9-807389ecfdef",
+                         "left": {
+                          "$var": "system_os"
+                         },
+                         "operator": "contains",
+                         "right": "Windows"
+                        },
+                        "children": [
+                         {
+                          "id": "ed4334de-3147-43be-ad8a-c52abc6e289b",
+                          "type": "action",
+                          "blockType": "app.macro-deck.system.launch-application",
+                          "label": "Launch Application",
+                          "color": "#3b82f6",
+                          "integrationId": "app.macro-deck.system",
+                          "actionId": "launch-application",
+                          "parameters": [
+                           {
+                            "name": "path",
+                            "type": "file",
+                            "label": "path",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
+                           },
+                           {
+                            "name": "arguments",
+                            "type": "String",
+                            "label": "arguments",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "\"{{ event.text }}\""
+                           },
+                           {
+                            "name": "workingDirectory",
+                            "type": "Folder",
+                            "label": "workingDirectory",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": ""
+                           },
+                           {
+                            "name": "mode",
+                            "type": "Choice",
+                            "label": "mode",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "start"
+                           },
+                           {
+                            "name": "runAsAdmin",
+                            "type": "Boolean",
+                            "label": "runAsAdmin",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": false
+                           }
+                          ]
+                         },
+                         {
+                          "id": "959433ca-e574-49be-bbc0-3e1b450cb6dd",
+                          "type": "delay",
+                          "blockType": "wait",
+                          "label": "Wait",
+                          "color": "#8b5cf6",
+                          "parameters": [
+                           {
+                            "name": "duration",
+                            "type": "number",
+                            "value": 700
+                           }
+                          ]
+                         },
+                         {
+                          "id": "579242e6-8159-4472-a8c6-a2fad1726826",
+                          "type": "action",
+                          "blockType": "app.macro-deck.system.launch-application",
+                          "label": "Launch Application",
+                          "color": "#3b82f6",
+                          "integrationId": "app.macro-deck.system",
+                          "actionId": "launch-application",
+                          "parameters": [
+                           {
+                            "name": "path",
+                            "type": "file",
+                            "label": "path",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
+                           },
+                           {
+                            "name": "arguments",
+                            "type": "String",
+                            "label": "arguments",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": ""
+                           },
+                           {
+                            "name": "workingDirectory",
+                            "type": "Folder",
+                            "label": "workingDirectory",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": ""
+                           },
+                           {
+                            "name": "mode",
+                            "type": "Choice",
+                            "label": "mode",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "start-focus"
+                           },
+                           {
+                            "name": "runAsAdmin",
+                            "type": "Boolean",
+                            "label": "runAsAdmin",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": false
+                           }
+                          ]
+                         }
+                        ]
+                       },
+                       {
+                        "id": "93d3ab92-389e-4c67-92c0-7727b267ff90",
+                        "kind": "elseif",
+                        "condition": {
+                         "kind": "compare",
+                         "id": "73606805-ad8d-44cf-8c94-8278a866499e",
+                         "left": {
+                          "$var": "system_os"
+                         },
+                         "operator": "contains",
+                         "right": "mac"
+                        },
+                        "children": [
+                         {
+                          "id": "c2f603d8-b14c-4a26-8693-74317a9d46db",
+                          "type": "action",
+                          "blockType": "app.macro-deck.system.run-command",
+                          "label": "Run Command",
+                          "color": "#3b82f6",
+                          "integrationId": "app.macro-deck.system",
+                          "actionId": "run-command",
+                          "parameters": [
+                           {
+                            "name": "shell",
+                            "type": "Choice",
+                            "label": "shell",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "bash"
+                           },
+                           {
+                            "name": "command",
+                            "type": "String",
+                            "label": "command",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "open -a Firefox \"{{ event.text }}\""
+                           },
+                           {
+                            "name": "workingDirectory",
+                            "type": "Folder",
+                            "label": "workingDirectory",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": ""
+                           },
+                           {
+                            "name": "showWindow",
+                            "type": "Boolean",
+                            "label": "showWindow",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": false
+                           },
+                           {
+                            "name": "outputVariable",
+                            "type": "Autocomplete",
+                            "label": "outputVariable",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": ""
+                           },
+                           {
+                            "name": "timeout",
+                            "type": "Number",
+                            "label": "timeout",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": 15
+                           }
+                          ]
+                         }
+                        ]
+                       },
+                       {
+                        "id": "b5150363-36ae-41f5-b6c1-6d5a4c53b507",
+                        "kind": "else",
+                        "children": [
+                         {
+                          "id": "cd276d99-e5ac-408c-835e-0f397f3db331",
+                          "type": "action",
+                          "blockType": "app.macro-deck.system.run-command",
+                          "label": "Run Command",
+                          "color": "#3b82f6",
+                          "integrationId": "app.macro-deck.system",
+                          "actionId": "run-command",
+                          "parameters": [
+                           {
+                            "name": "shell",
+                            "type": "Choice",
+                            "label": "shell",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "bash"
+                           },
+                           {
+                            "name": "command",
+                            "type": "String",
+                            "label": "command",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": "(firefox \"{{ event.text }}\" >/dev/null 2>&1 &)"
+                           },
+                           {
+                            "name": "workingDirectory",
+                            "type": "Folder",
+                            "label": "workingDirectory",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": ""
+                           },
+                           {
+                            "name": "showWindow",
+                            "type": "Boolean",
+                            "label": "showWindow",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": false
+                           },
+                           {
+                            "name": "outputVariable",
+                            "type": "Autocomplete",
+                            "label": "outputVariable",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": ""
+                           },
+                           {
+                            "name": "timeout",
+                            "type": "Number",
+                            "label": "timeout",
+                            "defaultValue": null,
+                            "widgetTypes": [],
+                            "value": 15
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name": "Display brightness",
   "description": "Applies display_brightness (0-100, Utilities slider) to the built-in screen.",
   "enabled": true,
@@ -496,6 +1911,74 @@
           ]
          }
         ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "TomTom home on connect",
+  "description": "When the TomTom connects, it shows the Home folder (after 2 s, once the panel has reported its own folder).",
+  "enabled": true,
+  "flows": [
+   {
+    "triggerId": "806ff98c-2824-40c3-842c-73e1c633b891",
+    "triggerType": "onEvent",
+    "triggerLabel": "Event",
+    "event": {
+     "providerId": "macro-deck",
+     "eventId": "client-connected",
+     "eventName": "Client connected",
+     "parameters": [
+      {
+       "name": "deviceId",
+       "type": "DynamicChoice",
+       "label": "deviceId",
+       "value": "b9bceda2-afea-4ffa-a154-eb57050c3c58"
+      }
+     ]
+    },
+    "children": [
+     {
+      "id": "a5eb4b53-e565-445a-abb1-c27b1b717930",
+      "type": "delay",
+      "blockType": "wait",
+      "label": "Wait",
+      "color": "#8b5cf6",
+      "parameters": [
+       {
+        "name": "duration",
+        "type": "number",
+        "value": 2000
+       }
+      ]
+     },
+     {
+      "id": "ddc5ad98-a601-453f-bcdd-7878c13d16b4",
+      "type": "action",
+      "blockType": "app.macro-deck.deck.change-folder",
+      "label": "Change Folder",
+      "color": "#3b82f6",
+      "integrationId": "app.macro-deck.deck",
+      "actionId": "change-folder",
+      "parameters": [
+       {
+        "name": "folderId",
+        "type": "DynamicChoice",
+        "label": "folderId",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "002d2709-ed17-4d7f-9618-c08a4f99f0a2"
+       },
+       {
+        "name": "deviceId",
+        "type": "DynamicChoice",
+        "label": "deviceId",
+        "defaultValue": null,
+        "widgetTypes": [],
+        "value": "b9bceda2-afea-4ffa-a154-eb57050c3c58"
        }
       ]
      }

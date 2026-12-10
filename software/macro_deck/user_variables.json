@@ -1,5 +1,35 @@
 [
  {
+  "name": "adguard_answer",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "adguard_off_minutes",
+  "type": "numeric",
+  "scope": "global"
+ },
+ {
+  "name": "adguard_outcome",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "adguard_state",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "break_answer",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "break_outcome",
+  "type": "text",
+  "scope": "global"
+ },
+ {
   "name": "confirm_answer",
   "type": "text",
   "scope": "global"
@@ -15,8 +45,23 @@
   "scope": "global"
  },
  {
+  "name": "link_answer",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "link_outcome",
+  "type": "text",
+  "scope": "global"
+ },
+ {
   "name": "media_playing",
   "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "work_minutes",
+  "type": "numeric",
   "scope": "global"
  }
 ]

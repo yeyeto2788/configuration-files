@@ -112,6 +112,22 @@ variables then have to be copied by hand from the Variables page.
   brightness" automation applies it on every change. Windows uses WMI and only the built-in
   screen. Linux uses `brightnessctl` or `xbacklight`, and macOS the Homebrew `brightness` tool
   (both untested). The slider does not follow changes made with the keyboard.
+- Automations that ask on the TomTom (each question has its own `*_answer` / `*_outcome`
+  variables, so two open questions do not mix):
+  - AdGuard reminder: every 5 min it reads `switch.adguard_home_protection` into
+    `adguard_state` and adds 5 to `adguard_off_minutes` while it is off. At 30 it asks to turn
+    protection back on; No asks again 30 min later.
+  - Break reminder: every minute with FreeCAD or VS Code in front adds 1 to `work_minutes`
+    (reset while the PC is locked). At 50 it asks "Time for a break?". Yes locks the PC; No
+    asks again 10 min later.
+  - Copied link: copying an http(s) link outside Firefox asks whether to open it there. Yes
+    opens it in a new tab and brings Firefox to the front. This needs "Watch the clipboard" on
+    in the Clipboard integration settings. That setting is host configuration, not part of the
+    profile, so turn it on again after a reinstall. "Show clipboard text as a variable" stays
+    off. On Windows the link is opened with the "Start" mode: "Start or Focus" only focuses
+    an open Firefox and drops the link.
+  - TomTom home on connect: when the TomTom connects it waits 2 s and shows Home. The wait
+    is needed: without it the panel's own folder report wins.
 - Media folder: rewind / fast-forward jump 10 s in the playing media session (Windows system
   media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
   through AppleScript on macOS). Verified on Windows with a test player; a player that does
