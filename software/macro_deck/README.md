@@ -141,6 +141,9 @@ variables then have to be copied by hand from the Variables page.
   the temperature and the preset in the same action: Home Assistant applies the preset last,
   and it resets the target. The label uses `string.replace "none" "boost" | string.capitalize`,
   because host templates have no `if` or `?:`.
+- Back buttons (every folder): a short press goes to the previous folder (FreeCAD: to the
+  parent folder). A long press opens Home on the device that pressed it (change-folder with
+  no device). With no history, the TomTom app sends Back to Home too.
 - Media folder: rewind / fast-forward jump 10 s in the playing media session (Windows system
   media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
   through AppleScript on macOS). Verified on Windows with a test player; a player that does
