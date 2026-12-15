@@ -8,7 +8,7 @@ VS Code, FreeCAD, Utilities, Automations).
 
 - Type: software
 - Firmware/App version: Macro Deck host 3.1.1 (Windows)
-- Last updated: 2026-12-09
+- Last updated: 2026-12-15
 
 ## Files
 
@@ -171,6 +171,22 @@ variables then have to be copied by hand from the Variables page.
   media session via Windows PowerShell 5.1, `playerctl position` on Linux, Spotify or Music
   through AppleScript on macOS). Verified on Windows with a test player; a player that does
   not accept position changes from the system ignores them.
+- Media speaker and microphone: a short press mutes, a long press asks on the device that was
+  pressed which output / microphone to use ("Now: ..." is the current one) and makes the chosen
+  one the system default. No answer in 30 s changes nothing. The list is read on every long
+  press into `audio_output_devices` / `audio_input_devices` (JSON with `names`, `ids` and
+  `current`); the answer comes back as a position in `audio_output_index` /
+  `audio_input_index`, so device names never reach a shell.
+  - Windows: Core Audio through Windows PowerShell 5.1 to list, and the undocumented
+    `IPolicyConfig` COM interface to set (Windows has no public API for it). It changes the
+    default device and the default communications device.
+  - macOS: needs `brew install switchaudio-osx`. Not tested on a Mac.
+  - Linux: needs `pactl` (package `pulseaudio-utils`), with PulseAudio or PipeWire. Monitor
+    sources are left out. Commands tested in WSL, not from a Linux host.
+  - When the tool is missing, the list shows what to install instead of devices.
+  - The TomTom panel app must be a build that draws the lists of "choose" questions (exploring-devices,
+    2026-12-15 or later). Older builds show only Ok / Cancel, and Ok picks the first device.
+  - An application with its own device selected in its settings keeps using that one.
 - Most flows branch on `system_os` (Windows / macOS / Linux) for commands and Ctrl/Cmd. The
   shortcuts left unbranched are the same on all three (Ctrl+Tab in Firefox; Ctrl+Shift+G and
   Ctrl+` in VS Code, which macOS also binds to Control).
@@ -188,7 +204,9 @@ variables then have to be copied by hand from the Variables page.
   `true`/`false` to `media_playing`; the Home Media button and the Play/Pause button turn
   green with it. Windows asks the system media sessions (Firefox/YouTube, Spotify, the
   Media Player app...; VLC does not publish one) through Windows PowerShell 5.1, because
-  Macro Deck's PowerShell 7 cannot load that API. macOS checks for `coreaudiod` power
+  Macro Deck's PowerShell 7 cannot load that API. The script sets
+  `$ProgressPreference` to silent: without it every run logged a host warning (PowerShell's progress
+  record on stderr), one every 3 s. macOS checks for `coreaudiod` power
   assertions; Linux asks `playerctl` (MPRIS) or falls back to running PulseAudio/PipeWire
   streams. A focus rule wins over it: Firefox playing YouTube in front shows the Firefox
   folder, with the Media button lit on Home.

@@ -20,6 +20,46 @@
   "scope": "global"
  },
  {
+  "name": "audio_input_answer",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "audio_input_devices",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "audio_input_index",
+  "type": "numeric",
+  "scope": "global"
+ },
+ {
+  "name": "audio_input_outcome",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "audio_output_answer",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "audio_output_devices",
+  "type": "text",
+  "scope": "global"
+ },
+ {
+  "name": "audio_output_index",
+  "type": "numeric",
+  "scope": "global"
+ },
+ {
+  "name": "audio_output_outcome",
+  "type": "text",
+  "scope": "global"
+ },
+ {
   "name": "break_answer",
   "type": "text",
   "scope": "global"
