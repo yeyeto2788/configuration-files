@@ -38,7 +38,9 @@ Edited on 2026-12-16, not tested on the machine. `HomeOnStartup` went from false
 the laser homes when LightBurn connects. `UserFinishX` / `UserFinishY` went from 0, 0 to
 -3, -397, so that the head returns to the homing corner after a job. They now match `UserOriginX` /
 `UserOriginY`, which already had those values. They assume a 400mm Y travel and a 3mm pull-off:
-check them against `$$`.
+check them
+before the first job as described in
+[the laser README](../README.md#where-each-job-starts-and-ends), or the head may hit the frame.
 
 `Start From: User Origin` and the bottom right `Job Origin` were not identified in this file, so
 choose them in LightBurn after restoring. The full steps are in

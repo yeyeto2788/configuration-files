@@ -89,6 +89,17 @@ Not tested on the machine yet. Source: the LightBurn
 
 ### Where each job starts and ends
 
+**Check this first:** `-3, -397` is only right if the controller reports those numbers after homing.
+Send `?` in the console once homing ends:
+
+- `MPos:-3.000,-397.000`: the values are right.
+- `MPos:0.000,0.000`: this firmware sets its zero at the homing corner. Then the origin and the
+  finish position must be `0, 0`. With `-3, -397` the head would try to go 397mm below the corner
+  and hit the frame.
+
+In both cases, pressing `Set Origin` and `Set Finish Position` right after homing stores the right
+numbers. Do it before `Frame` or any job.
+
 The backup has one device, and these settings apply to all its jobs:
 
 | Moment | Setting | Value | Corner |
