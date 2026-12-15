@@ -87,6 +87,20 @@ Not tested on the machine yet. Source: the LightBurn
 [GRBL configuration](https://docs.lightburnsoftware.com/2.1/Guides/GRBLConfiguration/) and
 [job origin](https://docs.lightburnsoftware.com/2.1/Reference/CoordinatesOrigin/) guides.
 
+### Where the limit switch setup comes from
+
+The switches were added by the owner following these videos by Dragoncut (German):
+
+- [Part 1: mounting the switches](https://www.youtube.com/watch?v=ran-rUKmnGM)
+- [Part 2: Grbl and LightBurn settings](https://www.youtube.com/watch?v=i5AppWIcuKs)
+
+Another S9 owner who followed the same videos
+[posted the resulting settings](https://forum.lightburnsoftware.com/t/help-asked-concerning-limit-switches-on-sculpfun-s9/66145):
+`$21=1`, `$22=1`, `$23=2` (bottom right), `$27=3`, `$130=410`, `$131=400`. With them, standard
+Grbl ends the homing at X = 0 - 3 = -3 and Y = -400 + 3 = -397, the same numbers stored in the
+2022 LightBurn backup. So `-3, -397` is very likely right, but these are the settings of another
+machine, and the video itself was not transcribed: confirm with `?` and `$$` as described below.
+
 ### Where each job starts and ends
 
 **Check this first:** `-3, -397` is only right if the controller reports those numbers after homing.
