@@ -80,6 +80,43 @@ Not tested on the machine yet. Source: the LightBurn
 [GRBL configuration](https://docs.lightburnsoftware.com/2.1/Guides/GRBLConfiguration/) and
 [job origin](https://docs.lightburnsoftware.com/2.1/Reference/CoordinatesOrigin/) guides.
 
+### Check it, and what to edit
+
+The same corner has two names, depending on who counts. Expected values, still to be confirmed:
+
+| Corner | For the machine (Grbl) | Counting from the job origin |
+| ------ | ---------------------- | ---------------------------- |
+| Bottom right, after homing: jobs start and end here | X-3 Y-397 | 0, 0 |
+| Top right | X-3 Y-3 | 0, 394 |
+
+LightBurn stores the origin and the finish position in machine values, so `-3, -397` in its
+preferences means "the homing corner". To finish at the top right instead, set the finish position
+to `-3, -3`. Do not use `0, 0`: that is where the right limit switch triggers.
+
+Save the output of `$I`, `$$` and `$#` before changing anything (see Backup). Then, in the
+LightBurn console, with the laser off and a hand near the power switch:
+
+1. Send `$H`. The head must go to the bottom right corner.
+2. Send `?`. The answer must have `MPos:-3.000,-397.000`. If it shows `WPos`, send `$10=1` and
+   repeat.
+3. Send `$#`. `G54` must be `0.000,0.000,0.000`.
+4. In the Move window, jog 10mm left and 10mm up. The head must move that way, and `?` must give
+   X-13 Y-387.
+5. Choose `User Origin` and the bottom right `Job Origin`, draw a 50mm square and press `Frame`.
+   The head must trace it to the left and up from the homing corner.
+
+| If this happens | Edit |
+| --------------- | ---- |
+| `$H` answers `error:5` | Homing is disabled: `$22=1`, only if the machine has limit switches. |
+| It homes to another corner | `$23`: 0 top right, 1 top left, 2 bottom right, 3 bottom left. |
+| `?` gives other numbers in the right corner | Nothing in Grbl. Press `Set Origin` and `Set Finish Position` there, or write those numbers in `UserOriginX/Y` and `UserFinishX/Y` of the `.lbprefs`. |
+| `G54` is not zero | `G10 L2 P1 X0 Y0`, then home and press `Set Origin` again. |
+| An axis jogs the wrong way | `$3`: add 1 to invert X, 2 to invert Y (or subtract it if it was already added). Then check the homing corner again. |
+| The square goes out of the bed | `Job Origin` is not the bottom right dot, or `Start From` is not `User Origin`. |
+| The head ends in another corner | `Set Finish Position`. |
+
+Change one thing at a time and start again from step 1. Write the final `$$` in this folder.
+
 ### Homing corner and 0,0
 
 Homing at the bottom right while machine 0,0 is at the top right is not an error by itself. By
