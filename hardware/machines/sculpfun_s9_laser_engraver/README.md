@@ -51,6 +51,34 @@ For LightBurn device/cut settings, see
   printed on it and an ESP32 module. Do not flash either file before that.
 - TODO: write the board down here and save the output of `$I`, `$$` and `$#` (see Backup).
 
+### Starting jobs from the homing corner
+
+To use the bottom right corner, where the laser homes, as the 0,0 of every job, no firmware
+change is needed. In LightBurn:
+
+1. Home the laser.
+2. In the Move window, press `Set Origin`.
+3. In the Laser window, choose `Start From: User Origin` and mark the bottom right dot in
+   `Job Origin`. The job then goes to the left and up from that corner.
+4. In the Move window, press `Set Finish Position` with the head still there. The 2022 backup
+   finishes at 0,0, which would be the top right corner.
+5. Press `Frame` before the first job, to check that it stays inside the bed.
+
+Home at every power-on before starting a job. LightBurn keeps the origin in its preferences: the
+2022 backup already has it. In LightBurn 1.6 or later, also enable `CNC Machine` in the device
+settings, for machines with negative coordinates.
+
+Avoid:
+
+- A G54 offset (`G10 ...`) to move the 0,0. LightBurn asks for G54 at 0,0 and warns that
+  `User Origin` may fail with an offset. Check it with `$#`.
+- Changing `$3` or `$23` to force a 0,0 at the bottom right. It reverses the X axis, and any
+  program not set up for it engraves mirrored.
+
+Not tested on the machine yet. Source: the LightBurn
+[GRBL configuration](https://docs.lightburnsoftware.com/2.1/Guides/GRBLConfiguration/) and
+[job origin](https://docs.lightburnsoftware.com/2.1/Reference/CoordinatesOrigin/) guides.
+
 ### Homing corner and 0,0
 
 Homing at the bottom right while machine 0,0 is at the top right is not an error by itself. By

@@ -13,7 +13,8 @@ gerber/excellon files into G-code for isolation milling and cutout.
 
 | File | Description |
 | ---- | ----------- |
-| `Docs/current_configuration/defaults.json` | The configuration in use: millimetres, saved 605 times. |
+| `Docs/current_configuration/defaults.json` | The configuration in use (classic): millimetres, saved 605 times. |
+| `flatcam_beta_8.994.FlatConfig` | Preferences to import in FlatCAM Beta 8.994. Written by hand, not exported from it. |
 | `defaults.json` | Close to the factory defaults: inches, saved 12 times. |
 | `Docs/images/` | Screenshots referenced in this documentation. |
 
@@ -31,7 +32,30 @@ Use the top-level `defaults.json` only to go back to near-factory settings, and 
 the units to inches. Apart from units, the two differ only in window size, the Excellon zeros
 setting (`T` / `L`), multicoloured Gerbers and usage statistics.
 
+For FlatCAM Beta 8.994, import `flatcam_beta_8.994.FlatConfig` with the import option of its
+Preferences, check the values and save the preferences. With another version, change `version` in
+the file to that one first: if it does not match, FlatCAM resets to factory values instead of
+importing.
+
 ## Notes
+
+### Moving to FlatCAM Beta
+
+The classic configuration says millimetres, but its tool, depth and feed values are the factory
+ones in inches (for example a 0.016 tool and a -0.002 cut), so they were not copied. In practice
+only `units`, `excellon_zeros` and `gerber_multicolored` were customised. The machining values in
+the Beta file come from the commands further down:
+
+| Job | Values |
+| --- | ------ |
+| Isolation | 0.1mm tool, 3 passes, 5% overlap, cut -0.1, travel 1.0, feed 90 |
+| Drilling | depth -1.6, travel 1.5, feed 60, spindle 1000 |
+| Cutout | 2.0mm tool, depth -1.6 in 0.8 passes, 0.5 gaps left and right |
+
+The general geometry values are the isolation ones. For the cutout, set feed 60, travel 1.5 and
+spindle 1000 by hand. The file was checked with the loading code of 8.994, not in the program.
+
+### Classic version
 
 **Possibly outdated:** the shell workflow below (`FlatCAM.py --shellfile`, TCL commands
 like `open_gerber`/`isolate`/`cncjob`/`geocutout`) matches classic FlatCAM (8.5, Python 2).
@@ -44,7 +68,7 @@ Checked on 2026-12-16 in the source code, not by running the program:
   full-file change; re-indent it with `python -m json.tool defaults.json` before comparing.
 - FlatCAM Beta (8.99x) does not use this file. It keeps `current_defaults.FlatConfig`, and these
   backups have no `version` key, so importing one there resets the preferences to factory values.
-  On Beta, set the values by hand.
+  Use the Beta file above instead.
 
 ### How to process some basic files
 
