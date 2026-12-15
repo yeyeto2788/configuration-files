@@ -38,4 +38,7 @@ For LightBurn device/cut settings, see
 
 ## Notes
 
-- TODO: note which of the two boards the machine has, and save its `$$` settings here.
+- The board in this machine is not known. To find out, connect over USB, send `$I` in the
+  LightBurn console and read the version, or look at the board: the MKS DLC32 has its name
+  printed on it and an ESP32 module. Do not flash either file before that.
+- TODO: write the board down here and save the output of `$$`.

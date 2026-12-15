@@ -1,6 +1,5 @@
 [
   "WPFInstallanydesk",
-  "WPFInstallflameshot",
   "WPFInstallfoxpdfreader",
   "WPFInstalllibreoffice",
   "WPFInstallpdf24creator",
@@ -11,7 +10,6 @@
   "WPFTweaksRestorePoint",
   "WPFTweaksRemoveHomeAndGallery",
   "WPFTweaksDeleteTempFiles",
-  "WPFTweaksRemoveCopilot",
   "WPFTweaksRightClickMenu",
   "WPFTweaksStorage",
   "WPFTweaksDiskCleanup",
@@ -19,6 +17,8 @@
   "WPFTweaksDisableNotifications",
   "WPFTweaksDisableExplorerAutoDiscovery",
   "WPFTweaksEndTaskOnTaskbar",
-  "WPFTweaksPowershell7Tele",
-  "WPFTweaksEdgeDebloat"
+  "WPFTweaksTelemetry",
+  "WPFTweaksEdgeDebloat",
+  "WPFAppxMicrosoft_Copilot",
+  "WPFAppxMicrosoft_MicrosoftOfficeHub"
 ]
