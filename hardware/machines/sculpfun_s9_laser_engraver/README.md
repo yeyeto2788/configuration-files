@@ -27,8 +27,9 @@ LightBurn console (or any serial terminal at 115200 baud):
 1. `$I`: firmware version and build options. It also tells which board this is.
 2. `$$`: all the settings.
 3. `$#`: the stored offsets (G54 and the others). They are not part of `$$`.
+4. `$N`: the startup lines, also not part of `$$`.
 
-Save the three answers together here as `grbl_settings_<YYYYMMDD>.txt`.
+Save the four answers together here as `grbl_settings_<YYYYMMDD>.txt`.
 
 See [`LightBurn`](LightBurn/README.md) for the software-side backup.
 
@@ -49,14 +50,21 @@ For LightBurn device/cut settings, see
 - The board in this machine is not known. To find out, connect over USB, send `$I` in the
   LightBurn console and read the version, or look at the board: the MKS DLC32 has its name
   printed on it and an ESP32 module. Do not flash either file before that.
-- TODO: write the board down here and save the output of `$I`, `$$` and `$#` (see Backup).
+- TODO: write the board down here and save the output of `$I`, `$$`, `$#` and `$N` (see Backup).
+
+- Confirmed by the owner (2026-12-16): the machine has limit switches, and it homes to the bottom
+  right when LightBurn opens the port. So homing is enabled in the controller (`$22=1`), unlike
+  the defaults of `8-bit-Firmware.hex`.
+- The LightBurn backup of 2022 has homing on connection turned off (`HomeOnStartup: false`). Either
+  LightBurn was changed after that backup or the controller does it by itself. Look at the
+  auto-home option in the LightBurn device settings, and export the preferences again.
 
 ### Starting jobs from the homing corner
 
 To use the bottom right corner, where the laser homes, as the 0,0 of every job, no firmware
 change is needed. In LightBurn:
 
-1. Home the laser.
+1. Connect, and let the laser finish homing.
 2. In the Move window, press `Set Origin`.
 3. In the Laser window, choose `Start From: User Origin` and mark the bottom right dot in
    `Job Origin`. The job then goes to the left and up from that corner.
@@ -93,7 +101,7 @@ LightBurn stores the origin and the finish position in machine values, so `-3, -
 preferences means "the homing corner". To finish at the top right instead, set the finish position
 to `-3, -3`. Do not use `0, 0`: that is where the right limit switch triggers.
 
-Save the output of `$I`, `$$` and `$#` before changing anything (see Backup). Then, in the
+Save the output of `$I`, `$$`, `$#` and `$N` before changing anything (see Backup). Then, in the
 LightBurn console, with the laser off and a hand near the power switch:
 
 1. Send `$H`. The head must go to the bottom right corner.
@@ -107,7 +115,7 @@ LightBurn console, with the laser off and a hand near the power switch:
 
 | If this happens | Edit |
 | --------------- | ---- |
-| `$H` answers `error:5` | Homing is disabled: `$22=1`, only if the machine has limit switches. |
+| `$H` answers `error:5` | Homing was disabled, for example by a settings reset: `$22=1`. |
 | It homes to another corner | `$23`: 0 top right, 1 top left, 2 bottom right, 3 bottom left. |
 | `?` gives other numbers in the right corner | Nothing in Grbl. Press `Set Origin` and `Set Finish Position` there, or write those numbers in `UserOriginX/Y` and `UserFinishX/Y` of the `.lbprefs`. |
 | `G54` is not zero | `G10 L2 P1 X0 Y0`, then home and press `Set Origin` again. |
