@@ -21,7 +21,15 @@ via LightBurn (see [`LightBurn`](LightBurn/README.md)).
 
 ## Backup
 
-Pending for machine firmware — export any custom firmware/settings from the controller.
+**Missing: the controller settings have never been exported.** With the laser connected, in the
+LightBurn console (or any serial terminal at 115200 baud):
+
+1. `$I`: firmware version and build options. It also tells which board this is.
+2. `$$`: all the settings.
+3. `$#`: the stored offsets (G54 and the others). They are not part of `$$`.
+
+Save the three answers together here as `grbl_settings_<YYYYMMDD>.txt`.
+
 See [`LightBurn`](LightBurn/README.md) for the software-side backup.
 
 ## Restore
@@ -41,4 +49,26 @@ For LightBurn device/cut settings, see
 - The board in this machine is not known. To find out, connect over USB, send `$I` in the
   LightBurn console and read the version, or look at the board: the MKS DLC32 has its name
   printed on it and an ESP32 module. Do not flash either file before that.
-- TODO: write the board down here and save the output of `$$`.
+- TODO: write the board down here and save the output of `$I`, `$$` and `$#` (see Backup).
+
+### Homing corner and 0,0
+
+Homing at the bottom right while machine 0,0 is at the top right is not an error by itself. By
+default Grbl puts machine 0,0 at the maximum of X and Y whatever corner it homes to, so the whole
+bed has negative coordinates. After homing at the bottom right of a 400x400 bed with a 3mm
+pull-off, the position is X-3 Y-397.
+
+The LightBurn backup has exactly those values as its user origin (`UserOriginX` -3, `UserOriginY`
+-397), which supports that layout. It is a deduction from the 2022 backup, not a reading of the
+machine. To confirm it, compare the `$$` output with this:
+
+| Setting | Expected | Default in `8-bit-Firmware.hex` |
+| ------- | -------- | ------------------------------- |
+| `$22` homing enabled | 1 | 0 |
+| `$23` homing direction | 2 (X to maximum, Y to minimum) | 3 (both to minimum: bottom left) |
+| `$27` pull-off, mm | 3 | 3 |
+| `$130` X travel, mm | any: not used when homing to the maximum | 410 |
+| `$131` Y travel, mm | 400 | 400 |
+
+If the expected values are confirmed, two of them differ from the `.hex` defaults: resetting the
+settings (`$RST=$`), or a flash that clears them, would lose the homing setup. Export them first.

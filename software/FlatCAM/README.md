@@ -6,7 +6,7 @@ gerber/excellon files into G-code for isolation milling and cutout.
 ## Source / Version
 
 - Type: software
-- Firmware/App version: FlatCAM (unknown version)
+- Firmware/App version: classic FlatCAM 8.5 format (exact installed version unknown)
 - Last updated: 2026-12-16
 
 ## Files
@@ -14,16 +14,19 @@ gerber/excellon files into G-code for isolation milling and cutout.
 | File | Description |
 | ---- | ----------- |
 | `Docs/current_configuration/defaults.json` | The configuration in use: millimetres, saved 605 times. |
-| `defaults.json` | Close to the factory defaults: inches, saved 12 times (untested import). |
+| `defaults.json` | Close to the factory defaults: inches, saved 12 times. |
 | `Docs/images/` | Screenshots referenced in this documentation. |
 
 ## Backup
 
-`defaults.json` is FlatCAM's exported configuration/preferences file.
+Close FlatCAM and copy `defaults.json` from its data folder: `%APPDATA%\FlatCAM\` on Windows,
+`~/.FlatCAM/` on Linux and macOS.
 
 ## Restore
 
-Import `Docs/current_configuration/defaults.json` into FlatCAM via its preferences import option.
+Classic FlatCAM has no import option: close it and copy
+`Docs/current_configuration/defaults.json` to the data folder above, as `defaults.json`.
+
 Use the top-level `defaults.json` only to go back to near-factory settings, and mind that it sets
 the units to inches. Apart from units, the two differ only in window size, the Excellon zeros
 setting (`T` / `L`), multicoloured Gerbers and usage statistics.
@@ -31,12 +34,17 @@ setting (`T` / `L`), multicoloured Gerbers and usage statistics.
 ## Notes
 
 **Possibly outdated:** the shell workflow below (`FlatCAM.py --shellfile`, TCL commands
-like `open_gerber`/`isolate`/`cncjob`/`geocutout`) matches the classic Denvi/FlatCAM
-project (Python 2, discontinued ~2019), not the actively maintained `flatcam.org`
-FlatCAM 8.x fork. FlatCAM 8 still documents the same shell commands, but `defaults.json`
-is a raw preferences dump tied to a specific build/fork and likely won't import cleanly
-into a different one. TODO: confirm which FlatCAM you're actually running, record its
-real version above, and re-export `defaults.json` from it.
+like `open_gerber`/`isolate`/`cncjob`/`geocutout`) matches classic FlatCAM (8.5, Python 2).
+TODO: confirm which FlatCAM is installed and write its version above.
+
+Checked on 2026-12-16 in the source code, not by running the program:
+
+- The indentation of `defaults.json` does not matter: FlatCAM reads it with a standard JSON
+  parser. Classic FlatCAM writes it back on a single line, so a fresh copy shows up in git as a
+  full-file change; re-indent it with `python -m json.tool defaults.json` before comparing.
+- FlatCAM Beta (8.99x) does not use this file. It keeps `current_defaults.FlatConfig`, and these
+  backups have no `version` key, so importing one there resets the preferences to factory values.
+  On Beta, set the values by hand.
 
 ### How to process some basic files
 
