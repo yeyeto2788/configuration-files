@@ -7,14 +7,14 @@ gerber/excellon files into G-code for isolation milling and cutout.
 
 - Type: software
 - Firmware/App version: FlatCAM (unknown version)
-- Last updated: 2026-09-07
+- Last updated: 2026-12-16
 
 ## Files
 
 | File | Description |
 | ---- | ----------- |
-| `defaults.json` | FlatCAM defaults (untested import). |
-| `Docs/current_configuration/defaults.json` | Snapshot of an in-use configuration. |
+| `Docs/current_configuration/defaults.json` | The configuration in use: millimetres, saved 605 times. |
+| `defaults.json` | Close to the factory defaults: inches, saved 12 times (untested import). |
 | `Docs/images/` | Screenshots referenced in this documentation. |
 
 ## Backup
@@ -23,7 +23,10 @@ gerber/excellon files into G-code for isolation milling and cutout.
 
 ## Restore
 
-Import `defaults.json` into FlatCAM via its preferences import option.
+Import `Docs/current_configuration/defaults.json` into FlatCAM via its preferences import option.
+Use the top-level `defaults.json` only to go back to near-factory settings, and mind that it sets
+the units to inches. Apart from units, the two differ only in window size, the Excellon zeros
+setting (`T` / `L`), multicoloured Gerbers and usage statistics.
 
 ## Notes
 

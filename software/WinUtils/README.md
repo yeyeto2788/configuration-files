@@ -7,7 +7,7 @@ used to script Windows app installs/tweaks after a fresh setup.
 
 - Type: software
 - Firmware/App version: WinUtil, current flat-array config schema (as of 2026-09)
-- Last updated: 2026-09-14
+- Last updated: 2026-12-16
 
 ## Files
 
@@ -33,6 +33,19 @@ export option, or edit the JSON directly (keep `basic.json`'s app list a subset 
 
 `basic.json` is the baseline for any machine; `basic_personal.json` is the superset used
 on personal machines. Both were re-exported/converted to WinUtil's current flat-array
-schema on 2026-09-14, so the earlier legacy-schema staleness note no longer applies —
-re-check periodically against WinUtil's current app/tweak IDs since they can still be
+schema on 2026-09-14, so the earlier legacy-schema staleness note no longer applies.
+Re-check periodically against WinUtil's current app/tweak IDs, since they can still be
 renamed or retired between releases.
+
+Checked on 2026-12-16 against WinUtil 26.12.13. `WPFTweaksRemoveHome` and
+`WPFTweaksRemoveGallery` are now one tweak, `WPFTweaksRemoveHomeAndGallery` (updated in
+`basic.json`). These IDs no longer exist and are still in the files, pending a decision. How
+WinUtil treats an unknown ID on import was not tested:
+
+| ID | In | Today |
+| -- | -- | ----- |
+| `WPFInstallflameshot` | both | Not in the catalog. Install it apart: `winget install Flameshot.Flameshot`. |
+| `WPFTweaksPowershell7Tele` | both | Covered by `WPFTweaksTelemetry`, which `basic_personal.json` has and `basic.json` does not. |
+| `WPFTweaksRemoveCopilot` | `basic.json` | Closest one is `WPFTweaksWindowsAI`, which removes more than Copilot. |
+| `WPFTweaksDVR` | `basic_personal.json` | No equivalent found. |
+| `WPFTweaksDeBloat` | `basic_personal.json` | No equivalent tweak. Store apps are now picked one by one (`WPFAppx*`). |

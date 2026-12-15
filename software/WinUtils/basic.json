@@ -9,7 +9,7 @@
   "WPFFeatureshyperv",
   "WPFFeaturewsl",
   "WPFTweaksRestorePoint",
-  "WPFTweaksRemoveHome",
+  "WPFTweaksRemoveHomeAndGallery",
   "WPFTweaksDeleteTempFiles",
   "WPFTweaksRemoveCopilot",
   "WPFTweaksRightClickMenu",
@@ -19,7 +19,6 @@
   "WPFTweaksDisableNotifications",
   "WPFTweaksDisableExplorerAutoDiscovery",
   "WPFTweaksEndTaskOnTaskbar",
-  "WPFTweaksRemoveGallery",
   "WPFTweaksPowershell7Tele",
   "WPFTweaksEdgeDebloat"
 ]
