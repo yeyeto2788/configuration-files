@@ -9,13 +9,13 @@ install.
 
 - Type: software (machine-specific)
 - Firmware/App version: LightBurn (preferences dated 2022-10-07)
-- Last updated: 2026-09-07
+- Last updated: 2026-12-16
 
 ## Files
 
 | File | Description |
 | ---- | ----------- |
-| `20221007.lbprefs` | Full LightBurn preferences export (devices, cut settings, UI layout). |
+| `20221007.lbprefs` | Full LightBurn preferences export (devices, cut settings, UI layout), with the finish position edited by hand (see Notes). |
 
 ## Backup
 
@@ -30,6 +30,15 @@ LightBurn's settings folder (`%APPDATA%\LightBurn` on Windows,
 3. Restart LightBurn and verify the laser device and cut settings loaded correctly.
 
 ## Notes
+
+Edited on 2026-12-16, not tested on the machine: `UserFinishX` / `UserFinishY` went from 0, 0 to
+-3, -397, so that the head returns to the homing corner after a job. They now match `UserOriginX` /
+`UserOriginY`, which already had those values. They assume a 400mm Y travel and a 3mm pull-off:
+check them against `$$`.
+
+`Start From: User Origin` and the bottom right `Job Origin` were not identified in this file, so
+choose them in LightBurn after restoring. The full steps are in
+[the laser README](../README.md#starting-jobs-from-the-homing-corner).
 
 Filename is the export date (`YYYYMMDD.lbprefs`); keep that convention for future
 backups so history is easy to track.
