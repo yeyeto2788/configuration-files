@@ -8,7 +8,7 @@ VS Code, FreeCAD, Utilities, Automations).
 
 - Type: software
 - Firmware/App version: Macro Deck host 3.1.1 (Windows)
-- Last updated: 2026-12-15
+- Last updated: 2026-12-16
 
 ## Files
 
@@ -53,14 +53,15 @@ an admin account of the host (the one used to log in to its web admin).
 
 3. The script prints the profile it exported and the number of bound variables, for example
    `profile Home -> Home.macroDeckProfile 240788 bytes` and `bound variables 7`. It
-   overwrites `Home.macroDeckProfile`, `content.json` and `bound_variables.json`.
-4. Review what changed with `git diff -- content.json bound_variables.json`. Check that no
+   overwrites `Home.macroDeckProfile`, `content.json`, `bound_variables.json`,
+   `user_variables.json`, `automations.json` and `focus_rules.json`.
+4. Review what changed with `git diff -- "*.json"`. Check that no
    secret slipped in: the export is made with `includeSecrets: false`, and
    `"secrets": []` in `content.json` must stay empty.
-5. Commit the three files together:
+5. Commit the six files together:
 
    ```sh
-   git add Home.macroDeckProfile content.json bound_variables.json
+   git add Home.macroDeckProfile *.json
    git commit -m "chore(macro_deck): refresh profile backup"
    ```
 

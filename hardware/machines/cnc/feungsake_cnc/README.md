@@ -1,13 +1,13 @@
-# Feungseg CNC
+# Feungsake CNC
 
-**Description:** Configuration and firmware backups for the Feungseg CNC machine.
+**Description:** Configuration and firmware backups for the Feungsake CNC machine.
 
 ## Source / Version
 
 - Type: machine (CNC)
 - Firmware/App version: unknown (TBD, see [`t8_cnc`](../t8_cnc/README.md) for the Grbl
   settings format this likely follows)
-- Last updated: 2026-09-07
+- Last updated: 2026-12-16
 
 ## Files
 
@@ -30,4 +30,7 @@ Pending.
 
 ## Notes
 
-Placeholder folder; fill in once the machine's config has been backed up.
+- Placeholder folder; fill in once the machine's config has been backed up.
+- Known so far: 1000x1000x130mm work area, 500W ER11 spindle, NEMA17 motors on lead screws. The
+  cut profiles in [`Kirimoto`](../../../../software/Kirimoto/README.md) assume these values and
+  still need the `$$` dump to be checked against the real limits.

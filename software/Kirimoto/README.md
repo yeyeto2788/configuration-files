@@ -98,6 +98,12 @@ mill instead of a 1/8**"** one. Flipped `metric` to `false`; the dimension numbe
 already correct for inches, so nothing else needed to change (`taper_angle` is a unitless
 ratio — see the V-bit note above — so it stayed valid either way).
 
+### Drill tool
+
+Every profile has `camDrillTool` set to `drill 1/4` (id 1006, 6.35mm), inherited from the
+baseline. Pick the right bit by hand in each Drill operation: used as is, it makes the 3mm and
+6mm holes of the test coupon too big.
+
 ### Mill direction
 
 `camMillDirection` is set to `conventional` (not `climb`) on every profile. Climb milling
