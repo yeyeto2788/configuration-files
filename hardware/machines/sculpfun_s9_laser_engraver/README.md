@@ -51,13 +51,12 @@ For LightBurn device/cut settings, see
   LightBurn console and read the version, or look at the board: the MKS DLC32 has its name
   printed on it and an ESP32 module. Do not flash either file before that.
 - TODO: write the board down here and save the output of `$I`, `$$`, `$#` and `$N` (see Backup).
-
 - Confirmed by the owner (2026-12-16): the machine has limit switches, and it homes to the bottom
   right when LightBurn opens the port. So homing is enabled in the controller (`$22=1`), unlike
   the defaults of `8-bit-Firmware.hex`.
-- The LightBurn backup of 2022 has homing on connection turned off (`HomeOnStartup: false`). Either
-  LightBurn was changed after that backup or the controller does it by itself. Look at the
-  auto-home option in the LightBurn device settings, and export the preferences again.
+- The LightBurn backup of 2022 had homing on connection turned off. It was turned on here on
+  2026-12-16 (`HomeOnStartup: true`) to match. It is not known whether LightBurn or the controller
+  starts that homing today.
 
 ### Starting jobs from the homing corner
 
@@ -87,6 +86,25 @@ Avoid:
 Not tested on the machine yet. Source: the LightBurn
 [GRBL configuration](https://docs.lightburnsoftware.com/2.1/Guides/GRBLConfiguration/) and
 [job origin](https://docs.lightburnsoftware.com/2.1/Reference/CoordinatesOrigin/) guides.
+
+### Where each job starts and ends
+
+The backup has one device, and these settings apply to all its jobs:
+
+| Moment | Setting | Value | Corner |
+| ------ | ------- | ----- | ------ |
+| On connection | `HomeOnStartup` | true | bottom right |
+| Job origin | `UserOriginX/Y` | -3, -397 | bottom right |
+| End of the job | `UserFinishX/Y` | -3, -397 | bottom right |
+| Extra G-code | `StartGCode`, `EndGCode` | empty | no extra moves |
+
+The origin is the corner of the design, not the first point burned: the head goes from there to
+the first line. `Start From` and `Job Origin` are not covered by this table: check them before
+each job, and after opening a project, which can bring its own.
+
+To check a real job without burning, draw a 50mm square at the start settings above and use
+`Save GCode` in LightBurn. Expected, if the file uses absolute coordinates (`G90`): the cut stays
+between X-53 and X-3 and between Y-397 and Y-347, and the last move goes to X-3 Y-397.
 
 ### Check it, and what to edit
 

@@ -31,11 +31,11 @@ LightBurn's settings folder (`%APPDATA%\LightBurn` on Windows,
 
 ## Notes
 
-This backup is from 2022 and does not match the machine today: it has homing on connection turned
-off, and the laser now homes when LightBurn connects. Do not restore it over a working LightBurn.
-TODO: export the current preferences.
+This backup is from 2022 and may not match the LightBurn in use today. Do not restore it over a
+working LightBurn. TODO: export the current preferences.
 
-Edited on 2026-12-16, not tested on the machine: `UserFinishX` / `UserFinishY` went from 0, 0 to
+Edited on 2026-12-16, not tested on the machine. `HomeOnStartup` went from false to true, because
+the laser homes when LightBurn connects. `UserFinishX` / `UserFinishY` went from 0, 0 to
 -3, -397, so that the head returns to the homing corner after a job. They now match `UserOriginX` /
 `UserOriginY`, which already had those values. They assume a 400mm Y travel and a 3mm pull-off:
 check them against `$$`.

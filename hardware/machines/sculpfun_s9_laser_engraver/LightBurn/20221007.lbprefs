@@ -4096,7 +4096,7 @@
             "EnableLaser2Offset": false,
             "EnableProcessOffset": false,
             "Height": 400,
-            "HomeOnStartup": false,
+            "HomeOnStartup": true,
             "Info": "",
             "Laser2OffsetX": 0,
             "Laser2OffsetY": 0,
