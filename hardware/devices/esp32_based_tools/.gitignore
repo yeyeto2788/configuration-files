@@ -1,0 +1,30 @@
+# This folder is in a PUBLIC repository.
+# Keep out captured data and real credentials. See README.md.
+
+# Data the firmware writes to the microSD. Keep the empty folder layout
+# (the .gitkeep files) but none of the captures inside.
+sd_card/ghostesp/pcaps/*
+sd_card/ghostesp/scans/*
+sd_card/ghostesp/gps/*
+sd_card/ghostesp/nfc/*
+sd_card/ghostesp/debug/*
+sd_card/ghostesp/games/*
+sd_card/ghostesp/evil_portal/portals/*
+sd_card/ghostesp/infrared/remotes/*
+sd_card/ghostesp/infrared/universals/*
+!.gitkeep
+!**/.gitkeep
+
+# Capture file formats, wherever they appear.
+*.pcap
+*.pcapng
+*.cap
+*.hccapx
+*.hccap
+*.22000
+*.handshake
+*.nmea
+
+# Wardriving / scan exports.
+*wardrive*.csv
+*wigle*.csv
