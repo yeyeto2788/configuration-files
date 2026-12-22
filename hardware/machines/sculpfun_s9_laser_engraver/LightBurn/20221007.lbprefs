@@ -4149,10 +4149,10 @@
                 "TabPulseWidth": 0.05000000074505806,
                 "TransferMode": 0,
                 "UseG0ForOverscan": false,
-                "UserFinishX": -3,
-                "UserFinishY": -397,
-                "UserOriginX": -3,
-                "UserOriginY": -397
+                "UserFinishX": 0,
+                "UserFinishY": 0,
+                "UserOriginX": 0,
+                "UserOriginY": 0
             },
             "Type": "Serial",
             "Width": 400
